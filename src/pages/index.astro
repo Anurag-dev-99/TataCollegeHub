@@ -337,57 +337,42 @@ const hubListSchema = JSON.stringify({
     })();
   </script>
 
-  <!-- 4. SEMESTER 7 RESULT RELEASED BANNER -->
-  <section style="margin-bottom: 1rem;">
-    <a
-      href="https://kolhanresult.in/"
-      target="_blank"
-      rel="noopener noreferrer"
-      onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Sem 7 Result KolhanResult', language: 'Home Quick Click', category: 'Home Result', medium: 'HOME' });"
-      style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; padding: 0.8rem 0.9rem; border-radius: 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 100%); border: 1px solid rgba(16, 185, 129, 0.4); text-decoration: none;"
-    >
-      <div style="display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1 1 200px;">
-        <span style="font-size: 0.62rem; font-weight: 800; color: var(--text-accent-green); letter-spacing: 0.03em; text-transform: uppercase;">
-          🟢 Sem 7 Result Live · 2022–26 Batch
-        </span>
-        <span style="font-size: 0.84rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); line-height: 1.3;">
-          All Kolhan University Colleges · Search by Roll No. or Name
-        </span>
-      </div>
-      <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.45rem 0.85rem; border-radius: 20px; background: #10b981; color: #051b11; font-size: 0.72rem; font-weight: 850; white-space: nowrap; flex-shrink: 0;">
-        Check on KolhanResult <ExternalLink size={12} />
-      </span>
-    </a>
-  </section>
-
-  <!-- 5. SIMPLE, PUNCHY "EARN MONEY BY SELLING NOTES" CARD -->
+  <!-- 4. EARN MONEY BY SELLING NOTES CARD (links to /sell-notes/ + WhatsApp) -->
   <section style="margin-bottom: 1rem;">
     <div style="border: 1.5px dashed rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 0.85rem 0.9rem; background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(16, 185, 129, 0.04) 100%); display: flex; flex-direction: column; gap: 0.5rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: nowrap;">
         <h2 style="font-size: 0.9rem; font-weight: 850; font-family: var(--font-display); color: var(--text-primary); margin: 0; min-width: 0;">
-          💰 Earn Money by Selling Notes
+          💰 Earn Money by Selling Your Notes
         </h2>
         <span style="font-size: 0.6rem; font-weight: 800; color: var(--home-purple); background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 20px; padding: 2px 8px; white-space: nowrap; flex-shrink: 0;">
           All Streams
         </span>
       </div>
       <p style="font-size: 0.75rem; color: var(--text-secondary); line-height: 1.45; margin: 0;">
-        Don&apos;t waste your old semester notes — publish them on KolhanHub &amp; earn from every sale.
+        Sell your semester notes on KolhanHub — Kolhan University students can easily earn ₹1,000+ every month from their notebooks.
       </p>
-      <a
-        href={waCreatorLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Creator Inquiry', language: 'Home Sell Notes Banner', category: 'Creator', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','notes_creator',{page:'home'});"
-        style="display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; width: 100%; padding: 0.55rem 0.95rem; border-radius: 10px; background: #7c3aed; color: #ffffff; font-size: 0.78rem; font-weight: 800; text-decoration: none;"
-      >
-        💸 Sell Notes on WhatsApp →
-      </a>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; width: 100%;">
+        <a
+          href={`${baseUrl}/sell-notes/`}
+          style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.52rem 0.45rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid rgba(168, 85, 247, 0.38); color: var(--home-purple); font-size: 0.74rem; font-weight: 800; text-decoration: none; min-width: 0; text-align: center; white-space: nowrap;"
+        >
+          📖 Why &amp; How It Works
+        </a>
+        <a
+          href={waCreatorLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Creator Inquiry', language: 'Home Sell Notes Banner', category: 'Creator', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','notes_creator',{page:'home'});"
+          style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.52rem 0.45rem; border-radius: 10px; background: #7c3aed; color: #ffffff; font-size: 0.74rem; font-weight: 800; text-decoration: none; min-width: 0; text-align: center; white-space: nowrap;"
+        >
+          💸 Sell on WhatsApp →
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- 6. SEM 3 NOTES & EXAM PREP SPOTLIGHT (Protected) -->
-  <section style="margin-bottom: 1.25rem; width: 100%;">
+  <!-- 5. SEM 3 NOTES & EXAM PREP SPOTLIGHT (Protected) -->
+  <section style="margin-bottom: 1rem; width: 100%;">
     <div style="border-radius: 16px; padding: 0.85rem; background: var(--bg-secondary); border: 1px solid rgba(245, 158, 11, 0.38); box-shadow: 0 8px 24px -10px rgba(245, 158, 11, 0.2); display: flex; flex-direction: column; gap: 0.7rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: nowrap;">
         <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0;">
@@ -502,6 +487,29 @@ const hubListSchema = JSON.stringify({
         </a>
       </div>
     </div>
+  </section>
+
+  <!-- 6. SEMESTER 7 RESULT RELEASED BANNER -->
+  <section style="margin-bottom: 1.25rem;">
+    <a
+      href="https://kolhanresult.in/"
+      target="_blank"
+      rel="noopener noreferrer"
+      onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Sem 7 Result KolhanResult', language: 'Home Quick Click', category: 'Home Result', medium: 'HOME' });"
+      style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; padding: 0.8rem 0.9rem; border-radius: 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 100%); border: 1px solid rgba(16, 185, 129, 0.4); text-decoration: none;"
+    >
+      <div style="display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1 1 200px;">
+        <span style="font-size: 0.62rem; font-weight: 800; color: var(--text-accent-green); letter-spacing: 0.03em; text-transform: uppercase;">
+          🟢 Sem 7 Result Live · 2022–26 Batch
+        </span>
+        <span style="font-size: 0.84rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); line-height: 1.3;">
+          All Kolhan University Colleges · Search by Roll No. or Name
+        </span>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.45rem 0.85rem; border-radius: 20px; background: #10b981; color: #051b11; font-size: 0.72rem; font-weight: 850; white-space: nowrap; flex-shrink: 0;">
+        Check on KolhanResult <ExternalLink size={12} />
+      </span>
+    </a>
   </section>
 
   <!-- 7. KOLHANRESULT.IN COMPANION PORTAL -->

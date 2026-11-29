@@ -131,12 +131,17 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
       <div style="font-size: 0.85rem; font-weight: 800; color: #a78bfa;">✍️ Have good notes? Earn with KolhanHub</div>
       <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Share your notes and get a share of every sale. Thousands of Kolhan students visit this site.</div>
     </div>
-    <a href={`https://api.whatsapp.com/send?phone=${whatsapp}&text=${encodeURIComponent('Hi KolhanHub! ✍️ I have notes I would like to share/sell on KolhanHub.')}`} target="_blank" rel="noopener noreferrer"
-       data-notes-event="notes_creator" data-notes-id="creator"
-       data-sheet-subject="Creator Inquiry" data-sheet-action="Sell Notes Contact" data-sheet-category="Creator"
-       style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #a78bfa; text-decoration: none; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
-      <MessageCircle size="14" /> Contact us
-    </a>
+    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <a href={`${baseUrl}/sell-notes/`} style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-decoration: none; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
+        Why &amp; How It Works →
+      </a>
+      <a href={`https://api.whatsapp.com/send?phone=${whatsapp}&text=${encodeURIComponent('Hi KolhanHub! ✍️ I have notes I would like to share/sell on KolhanHub.')}`} target="_blank" rel="noopener noreferrer"
+         data-notes-event="notes_creator" data-notes-id="creator"
+         data-sheet-subject="Creator Inquiry" data-sheet-action="Sell Notes Contact" data-sheet-category="Creator"
+         style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #a78bfa; text-decoration: none; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
+        <MessageCircle size="14" /> Contact us
+      </a>
+    </div>
   </div>
 
   <script is:inline>

@@ -1,0 +1,400 @@
+---
+import Layout from '../layouts/Layout.astro';
+import notesData from '../../public/data/notes.json';
+import {
+  ChevronLeft,
+  MessageCircle,
+  CheckCircle2,
+  ShieldCheck,
+  Heart,
+  BookOpen,
+  Lightbulb,
+  FileText
+} from '@lucide/astro';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const waCreatorLink = `https://api.whatsapp.com/send?phone=${notesData.whatsapp}&text=${encodeURIComponent(
+  "Hi KolhanHub! ✍️ I have good semester notes I'd like to publish/sell on KolhanHub. Here are my details:"
+)}`;
+
+const waIdeaLink = `https://api.whatsapp.com/send?phone=${notesData.whatsapp}&text=${encodeURIComponent(
+  'Hi KolhanHub! 💡 I have an idea or feedback to help improve KolhanHub:'
+)}`;
+
+const faqItems = [
+  {
+    q: 'Why are KolhanHub Study Notes paid instead of free?',
+    a: 'Two honest reasons: first, free PDFs often become giant 1,000-page dumps or sit unread in phone downloads — a small price (less than a guess paper, e.g. ₹39) ensures both high quality and that students actually value and study them. Second, it rewards the hardworking student who wrote the notes and helps cover KolhanHub’s domain, server, and time costs while PYQs and syllabus stay 100% free.'
+  },
+  {
+    q: 'How much can I earn, and how do payouts work?',
+    a: 'You earn a fair share on every single copy sold. Notes are kept student-friendly in price so maximum juniors across all 37 Kolhan University colleges can afford them, and your share is sent directly via UPI.'
+  },
+  {
+    q: 'Can I share my notes for free instead of selling them?',
+    a: 'Yes! If you want your notes to be 100% free for everyone, we will gladly publish them free on KolhanHub with your name and optional Instagram handle featured.'
+  },
+  {
+    q: 'Do I need a scanner or typed PDF to submit my notes?',
+    a: 'Not at all. Just send 2–3 clear phone photos on WhatsApp for a quick syllabus and accuracy check. If your physical notebook is great but the scan is blurry, we can even help scan it cleanly so buyers get crisp, readable PDFs.'
+  }
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a
+    }
+  }))
+}).replace(/</g, '\\u003c');
+---
+
+<Layout
+  title="Sell Your Notes & Earn — KolhanHub Creator Program"
+  rawTitle={true}
+  description="Turn your Kolhan University semester notes into real earnings or share them free. Learn why KolhanHub focuses on quality student notes — zero AI slop."
+  keywords="sell notes Kolhan University, earn money selling notes, KolhanHub notes creator, handwritten notes Kolhan University, NEP FYUGP notes, Tata College notes"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={faqSchema} />
+  </Fragment>
+
+  <!-- Breadcrumb -->
+  <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.65rem; font-size: 0.82rem; flex-wrap: wrap;">
+    <a href={`${baseUrl}/`} style="display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 700; color: var(--text-secondary); text-decoration: none;">
+      <ChevronLeft size={16} /> Home
+    </a>
+    <span style="color: var(--text-tertiary);">·</span>
+    <a href={`${baseUrl}/notes/`} style="font-weight: 700; color: var(--text-accent-indigo); text-decoration: none;">
+      Notes Hub
+    </a>
+  </div>
+
+  <!-- 1. Hero -->
+  <section style="margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.6rem;">
+    <div style="display: inline-flex; align-items: center; gap: 0.35rem; width: fit-content; max-width: 100%; font-size: 0.68rem; font-weight: 800; color: var(--sell-purple); background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 20px; padding: 3px 10px;">
+      ✍️ Student Creator Program • All 37 KU Colleges
+    </div>
+
+    <h1 style="font-size: clamp(1.38rem, 4.9vw, 1.95rem); font-family: var(--font-display); font-weight: 850; letter-spacing: -0.03em; line-height: 1.18; color: var(--text-primary); margin: 0;">
+      Turn Your Semester Notes Into Earnings — Help Juniors Study Smarter
+    </h1>
+
+    <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55; margin: 0; max-width: 650px;">
+      Don&apos;t let your best notebooks gather dust after exams. Publish clean, exam-focused notes on KolhanHub — earn a fair share on every sale, or share them 100% free with full credit.
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.25rem;">
+      <a
+        href={waCreatorLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Creator Inquiry', language: 'Sell Notes Page CTA', category: 'Creator', medium: 'SELL_NOTES' }); if(typeof window.gtag==='function') window.gtag('event','notes_creator',{page:'sell_notes'});"
+        style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.62rem 0.6rem; border-radius: 12px; background: #7c3aed; color: #ffffff; font-size: 0.75rem; font-weight: 800; text-decoration: none; text-align: center; min-width: 0;"
+      >
+        <MessageCircle size={15} style="flex-shrink: 0;" />
+        <span>Send Sample Pages</span>
+      </a>
+
+      <a
+        href={`${baseUrl}/notes/`}
+        style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.62rem 0.6rem; border-radius: 12px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.75rem; font-weight: 800; text-decoration: none; text-align: center; min-width: 0;"
+      >
+        <BookOpen size={15} style="flex-shrink: 0; color: var(--text-accent-indigo);" />
+        <span>View Live Notes Hub</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Founder's Note — Why Notes Are Paid (And Why PYQs Stay Free Forever) -->
+  <section style="margin-bottom: 1.35rem;">
+    <div class="card" style="padding: 1rem; border-color: rgba(99, 102, 241, 0.3); display: flex; flex-direction: column; gap: 0.75rem;">
+      <div>
+        <span style="font-size: 0.62rem; font-weight: 800; color: var(--text-accent-indigo); text-transform: uppercase; letter-spacing: 0.05em;">
+          Honest Founder&apos;s Note
+        </span>
+        <h2 style="font-size: 1.04rem; font-weight: 850; font-family: var(--font-display); color: var(--text-primary); margin: 0.15rem 0 0;">
+          Why Notes Are Paid (And Why PYQs Stay Free Forever)
+        </h2>
+      </div>
+
+      <div class="sell-story-box">
+        <div class="sell-story-title" style="color: var(--text-accent-indigo);">🎯 Quality Over 1,000-Page Junk</div>
+        <p class="sell-story-text">
+          Before semester exams, you don&apos;t need 5 giant PDFs with 1,000+ pages or AI-generated slop filled with wrong answers. Many PDFs floating around online focus on sheer page count without checking accuracy. You need clean, accurate, syllabus-aligned notes that save your precious time and help you focus on high-weightage topics instead of irrelevant material.
+        </p>
+      </div>
+
+      <div class="sell-story-box">
+        <div class="sell-story-title" style="color: var(--text-accent-green);">💡 Real Exam Shortcuts Only Top Students Know</div>
+        <p class="sell-story-text">
+          For example, while preparing Sem 3 Maths (MJ-04 &amp; MJ-05), I spent hours figuring out practical shortcuts — like a quick formula to double-check answers after finding moments in Vectors, and a single base formula to remember Ratio &amp; convergence tests with just one exception. Real insights like these save juniors hours before exams, and those hardworking students deserve to earn from their effort.
+        </p>
+      </div>
+
+      <div class="sell-story-box">
+        <div class="sell-story-title" style="color: var(--text-accent-amber);">🧠 Why a Small Price (Less Than a Guess Paper) Beats Free</div>
+        <p class="sell-story-text">
+          First, it&apos;s psychology: when great notes are 100% free, most students download them and never open them. Paying a tiny amount (less than a guess paper, e.g. ₹39) makes buyers value and actually study them. Second, I built KolhanHub out of frustration during my own exams — paying a fair share rewards note writers and helps sustain domain, server, and time costs even during my own semester exams.
+        </p>
+      </div>
+
+      <div class="sell-story-box">
+        <div class="sell-story-title" style="color: var(--sell-purple);">🛡️ Personal Quality Guarantee</div>
+        <p class="sell-story-text">
+          I value every student&apos;s hard-earned money. I personally review every note before listing — checking syllabus match, clarity, and accuracy. And if your physical notebook is awesome but your scan is blurry, I&apos;ll even scan the copy myself so buyers get crisp, readable PDFs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Promise (2-Card Strip) -->
+  <section style="margin-bottom: 1.35rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.7rem;">
+    <div style="border: 1px solid rgba(16, 185, 129, 0.32); border-radius: var(--radius-sm); padding: 0.9rem 1rem; background: rgba(16, 185, 129, 0.06);">
+      <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 800; color: var(--text-accent-green); font-family: var(--font-display);">
+        <Heart size={15} /> PYQs &amp; Syllabus Stay Free Forever
+      </div>
+      <p style="font-size: 0.76rem; color: var(--text-secondary); margin: 0.35rem 0 0; line-height: 1.55;">
+        Every PYQ paper, official NEP syllabus, result tool, and holiday calendar will always remain 100% free, fast, and ad-free for all 37 Kolhan University colleges.
+      </p>
+    </div>
+
+    <div style="border: 1px solid rgba(99, 102, 241, 0.32); border-radius: var(--radius-sm); padding: 0.9rem 1rem; background: rgba(99, 102, 241, 0.06);">
+      <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.84rem; font-weight: 800; color: var(--text-accent-indigo); font-family: var(--font-display);">
+        <ShieldCheck size={15} /> Prefer Sharing Notes Free?
+      </div>
+      <p style="font-size: 0.76rem; color: var(--text-secondary); margin: 0.35rem 0 0; line-height: 1.55;">
+        If you&apos;d rather give your notes away free to help juniors, we happily publish them 100% free on KolhanHub with your full name and optional Instagram handle credited!
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. How Selling Works (4 Numbered Steps) -->
+  <section style="margin-bottom: 1.35rem;">
+    <div class="card" style="padding: 1rem;">
+      <h2 style="font-size: 1rem; font-weight: 800; font-family: var(--font-display); color: var(--text-primary); margin: 0 0 0.75rem;">
+        How Selling Your Notes Works
+      </h2>
+
+      <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+        <div class="sell-step-row">
+          <span class="sell-step-num">1</span>
+          <div style="min-width: 0;">
+            <div class="sell-step-title">Send 2–3 Sample Pages on WhatsApp</div>
+            <div class="sell-step-sub">Clear phone photos or a PDF both work — no fancy scanner needed.</div>
+          </div>
+        </div>
+
+        <div class="sell-step-row">
+          <span class="sell-step-num">2</span>
+          <div style="min-width: 0;">
+            <div class="sell-step-title">Syllabus &amp; Accuracy Check</div>
+            <div class="sell-step-sub">We verify it matches the KU NEP FYUGP syllabus — zero AI copy-paste.</div>
+          </div>
+        </div>
+
+        <div class="sell-step-row">
+          <span class="sell-step-num">3</span>
+          <div style="min-width: 0;">
+            <div class="sell-step-title">We Format, Create Free Demo &amp; Promote</div>
+            <div class="sell-step-sub">Clean PDF + free preview sample showcased across 37 KU colleges &amp; 24,000+ downloads.</div>
+          </div>
+        </div>
+
+        <div class="sell-step-row">
+          <span class="sell-step-num">4</span>
+          <div style="min-width: 0;">
+            <div class="sell-step-title">Earn a Fair Share on Every Sale via UPI</div>
+            <div class="sell-step-sub">Kept affordable so maximum juniors buy — and you earn from every single order.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What Makes Great Notes -->
+  <section style="margin-bottom: 1.35rem;">
+    <div class="card" style="padding: 1rem;">
+      <h2 style="font-size: 0.98rem; font-weight: 800; font-family: var(--font-display); color: var(--text-primary); margin: 0 0 0.65rem;">
+        What Makes Great KolhanHub Notes
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+        <div class="sell-check-row"><CheckCircle2 size={15} style="color: var(--text-accent-green); flex-shrink: 0;" /> <span>Matches Kolhan University NEP FYUGP syllabus (Major, Minor/AC, MDC, SEC, AEC, VAC, IKS)</span></div>
+        <div class="sell-check-row"><CheckCircle2 size={15} style="color: var(--text-accent-green); flex-shrink: 0;" /> <span>Exam-focused on high-weightage &amp; repeated PYQ topics (quality over bloat)</span></div>
+        <div class="sell-check-row"><CheckCircle2 size={15} style="color: var(--text-accent-green); flex-shrink: 0;" /> <span>Clear handwriting, neat formulas/diagrams &amp; accurate answers (zero AI slop)</span></div>
+        <div class="sell-check-row"><CheckCircle2 size={15} style="color: var(--text-accent-green); flex-shrink: 0;" /> <span>Phone photos or scanned PDFs both accepted (we help clean up scans if needed)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Open Call: Share Ideas, PYQs & Syllabus -->
+  <section style="margin-bottom: 1.35rem;">
+    <div style="border: 1.5px dashed rgba(16, 185, 129, 0.42); border-radius: 16px; padding: 1rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(99, 102, 241, 0.05) 100%); display: flex; flex-direction: column; gap: 0.65rem;">
+      <h2 style="font-size: 0.98rem; font-weight: 850; font-family: var(--font-display); color: var(--text-primary); margin: 0;">
+        🤝 Help Us Grow KolhanHub Together
+      </h2>
+      <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">
+        KolhanHub started to solve the exact problem we faced before every exam — missing PYQs, syllabus, and reliable notes. Whether you sell notes, snap a photo of a missing PYQ/syllabus, or suggest a feature idea, your small contribution makes a huge difference for Kolhan University students.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.45rem;">
+        <a
+          href={waCreatorLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Creator Inquiry', language: 'Sell Notes Footer CTA', category: 'Creator', medium: 'SELL_NOTES' }); if(typeof window.gtag==='function') window.gtag('event','notes_creator',{page:'sell_notes'});"
+          style="display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.58rem 0.9rem; border-radius: 10px; background: #7c3aed; color: #ffffff; font-size: 0.78rem; font-weight: 800; text-decoration: none;"
+        >
+          <MessageCircle size={15} /> 💸 Sell / Publish My Notes on WhatsApp
+        </a>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem;">
+          <button
+            type="button"
+            onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));"
+            style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.52rem 0.5rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid rgba(16, 185, 129, 0.36); color: var(--text-accent-green); font-size: 0.72rem; font-weight: 800; cursor: pointer; min-width: 0;"
+          >
+            <FileText size={14} style="flex-shrink: 0;" /> <span>Share Free PYQ</span>
+          </button>
+
+          <a
+            href={waIdeaLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.52rem 0.5rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid rgba(99, 102, 241, 0.36); color: var(--text-accent-indigo); font-size: 0.72rem; font-weight: 800; text-decoration: none; min-width: 0;"
+          >
+            <Lightbulb size={14} style="flex-shrink: 0;" /> <span>Share an Idea</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Visible 4-Item FAQ (Synced with FAQPage JSON-LD) -->
+  <section style="margin-bottom: 0;">
+    <div class="card" style="padding: 1rem;">
+      <h2 style="font-size: 0.98rem; font-weight: 800; font-family: var(--font-display); color: var(--text-primary); margin: 0 0 0.65rem;">
+        Frequently Asked Questions
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+        {faqItems.map((item) => (
+          <details class="sell-faq-item">
+            <summary class="sell-faq-q">
+              <span>{item.q}</span>
+              <span style="color: var(--text-accent-indigo); font-weight: 800; flex-shrink: 0;">+</span>
+            </summary>
+            <p class="sell-faq-a">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <style>
+    :root {
+      --sell-purple: #6d28d9;
+    }
+    html[data-theme="dark"] {
+      --sell-purple: #c084fc;
+    }
+
+    .sell-story-box {
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .sell-story-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: var(--font-display);
+      margin-bottom: 0.28rem;
+    }
+    .sell-story-text {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+      margin: 0;
+    }
+
+    .sell-step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .sell-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--sell-purple);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .sell-step-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .sell-step-sub {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .sell-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .sell-faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      padding: 0.6rem 0.8rem;
+    }
+    .sell-faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      list-style: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+    .sell-faq-q::-webkit-details-marker {
+      display: none;
+    }
+    .sell-faq-a {
+      margin: 0.5rem 0 0;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+  </style>
+</Layout>
