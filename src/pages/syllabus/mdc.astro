@@ -16,6 +16,8 @@ const shortCatLabel: Record<string, string> = {
 };
 
 const sortedMdc = [...mdcData].sort((a, b) => a.name.localeCompare(b.name));
+const mdc2022 = sortedMdc.filter((i: any) => (i.batch || '2022-24') === '2022-24');
+const mdc2025 = sortedMdc.filter((i: any) => i.batch === '2025+');
 const mdcScheme = markingSchemes.schemes['75_THEORY_ONLY'];
 
 // Group available MDC PYQs by subject
@@ -82,22 +84,30 @@ const faqSchema = JSON.stringify({
       Kolhan University MDC Syllabus PDF
     </h1>
     <p style="color: var(--text-secondary); font-size: 0.86rem; line-height: 1.45; margin: 0;">
-      NEP 2020 FYUGP &bull; All {sortedMdc.length} Subjects &bull; Sem 1–3 &bull; All 37 Colleges
+      NEP 2020 FYUGP &bull; All {mdc2022.length} Subjects &bull; Sem 1–3 &bull; All 37 Colleges
     </p>
     <div style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--text-secondary); background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.25); border-radius: var(--radius-xs); padding: 0.45rem 0.7rem; width: fit-content;">
       📊 <strong style="color: var(--text-accent-amber);">Exam Pattern:</strong> {mdcScheme.fullMarks.total} Marks (Theory Only) &bull; Pass: {mdcScheme.passMarks.total} &bull; Same syllabus for Sem 1, 2 &amp; 3
     </div>
   </div>
 
-  <!-- All 32 MDC Subjects (Visible SSR HTML) -->
+  <!-- All MDC Subjects with Batch + Stream Switcher -->
   <section class="card" style="background: var(--bg-secondary); padding: 1rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+    <div class="mdc-batch-bar">
+      <span class="mdc-batch-label">🎓 Batch:</span>
+      <div class="mdc-batch-seg">
+        <button type="button" class="mdc-batch-btn active" data-batch="2022-24">2022–24 ({mdc2022.length})</button>
+        <button type="button" class="mdc-batch-btn" data-batch="2025+">2025+ ({mdc2025.length}) <span class="mdc-new-tag">NEW</span></button>
+      </div>
+    </div>
+
     <div id="mdc-page-tabs" class="mdc-pill-row">
       <button type="button" class="btn btn-secondary mdc-p-tab mdc-pill active" data-category="all">
-        All ({sortedMdc.length})
+        All ({mdc2022.length})
       </button>
       {categories.map(cat => (
-        <button type="button" class="btn btn-secondary mdc-p-tab mdc-pill" data-category={cat}>
-          {shortCatLabel[cat] || cat} ({sortedMdc.filter(i => i.category === cat).length})
+        <button type="button" class="btn btn-secondary mdc-p-tab mdc-pill" data-category={cat} data-short-label={shortCatLabel[cat] || cat}>
+          {shortCatLabel[cat] || cat} ({mdc2022.filter(i => i.category === cat).length})
         </button>
       ))}
     </div>
@@ -108,31 +118,43 @@ const faqSchema = JSON.stringify({
     </div>
 
     <div id="mdc-page-grid" class="mdc-compact-grid">
-      {sortedMdc.map(item => (
-        <a
-          href={item.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="card card-interactive mdc-p-item mdc-compact-card"
-          data-name={item.name.toLowerCase()}
-          data-category={item.category}
-          onclick={`if(window.trackDownload) window.trackDownload('syllabus', { subject: '${item.name}', category: 'MDC', semester: '${item.semester || 'Unknown'}', department: 'MDC' });`}
-        >
-          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
-            <span style="font-weight: 700; font-size: 0.82rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title={item.name}>
-              {item.name}
-            </span>
-            <span style="font-size: 0.66rem; color: var(--text-secondary);">
-              {shortCatLabel[item.category] || item.category}
-            </span>
-          </div>
-          <span style="color: var(--text-accent-amber); font-size: 0.9rem; margin-left: 0.35rem; flex-shrink: 0;">📥</span>
-        </a>
-      ))}
+      {sortedMdc.map((item: any) => {
+        const itemBatch = item.batch || '2022-24';
+        return (
+          <a
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card card-interactive mdc-p-item mdc-compact-card"
+            data-name={item.name.toLowerCase()}
+            data-category={item.category}
+            data-batch={itemBatch}
+            style={`display: ${itemBatch === '2022-24' ? 'flex' : 'none'};`}
+            onclick={`if(window.trackDownload) window.trackDownload('syllabus', { subject: '${item.name} (${itemBatch})', category: 'MDC', semester: '${item.semester || 'Unknown'}', department: 'MDC' });`}
+          >
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+              <span style="font-weight: 700; font-size: 0.82rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title={item.name}>
+                {item.name}
+              </span>
+              <span style="font-size: 0.66rem; color: var(--text-secondary);">
+                {shortCatLabel[item.category] || item.category}{itemBatch === '2025+' ? ' • 2025+' : ''}
+              </span>
+            </div>
+            <span style="color: var(--text-accent-amber); font-size: 0.9rem; margin-left: 0.35rem; flex-shrink: 0;">📥</span>
+          </a>
+        );
+      })}
+    </div>
+
+    <div id="mdc-2025-note" style="display: none; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.25); border-radius: var(--radius-xs); padding: 0.5rem 0.7rem; font-size: 0.73rem; color: var(--text-secondary);">
+      <span>📌 Showing confirmed 2025+ MDC PDFs (Mathematics &amp; Physics). More subjects coming soon!</span>
+      <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-amber); font-weight:700; font-size:0.73rem; cursor:pointer;">
+        Share 2025+ MDC PDF →
+      </button>
     </div>
 
     <div id="mdc-page-empty" style="display: none; text-align: center; padding: 1.5rem 0.5rem; color: var(--text-secondary); font-size: 0.86rem;">
-      No matching MDC subjects found.
+      No matching MDC subjects found in this batch.
     </div>
   </section>
 
@@ -221,6 +243,57 @@ const faqSchema = JSON.stringify({
   </section>
 
   <style>
+    .mdc-batch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .mdc-batch-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .mdc-batch-seg {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mdc-batch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .mdc-batch-btn.active {
+      background: var(--bg-secondary);
+      color: var(--text-accent-amber);
+      box-shadow: var(--shadow-sm);
+    }
+    .mdc-new-tag {
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--text-accent-green);
+    }
     .mdc-pill-row {
       display: flex;
       flex-wrap: nowrap;
@@ -279,32 +352,73 @@ const faqSchema = JSON.stringify({
   </style>
 
   <script>
+    const batchBtns = document.querySelectorAll('.mdc-batch-btn');
     const tabs = document.querySelectorAll('.mdc-p-tab');
     const search = document.getElementById('mdc-page-search') as HTMLInputElement | null;
     const items = document.querySelectorAll('.mdc-p-item') as NodeListOf<HTMLElement>;
     const empty = document.getElementById('mdc-page-empty');
+    const note25 = document.getElementById('mdc-2025-note');
+
+    let activeBatch = '2022-24';
     let activeCat = 'all';
     let query = '';
+
+    const updateTabCounts = () => {
+      const catCounts: Record<string, number> = { all: 0 };
+      items.forEach(el => {
+        if ((el.getAttribute('data-batch') || '2022-24') === activeBatch) {
+          catCounts.all++;
+          const c = el.getAttribute('data-category') || '';
+          catCounts[c] = (catCounts[c] || 0) + 1;
+        }
+      });
+      tabs.forEach(t => {
+        const c = t.getAttribute('data-category') || 'all';
+        const label = c === 'all' ? 'All' : (t.getAttribute('data-short-label') || c);
+        const cnt = catCounts[c] || 0;
+        t.textContent = `${label} (${cnt})`;
+        (t as HTMLElement).style.display = (c === 'all' || cnt > 0) ? 'inline-flex' : 'none';
+      });
+    };
+
     const applyFilter = () => {
       let count = 0;
       items.forEach(el => {
+        const b = el.getAttribute('data-batch') || '2022-24';
         const name = el.getAttribute('data-name') || '';
         const cat = el.getAttribute('data-category') || '';
-        const show = (activeCat === 'all' || cat === activeCat) && name.includes(query);
+        const show = b === activeBatch && (activeCat === 'all' || cat === activeCat) && name.includes(query);
         el.style.display = show ? 'flex' : 'none';
         if (show) count++;
       });
       if (empty) empty.style.display = count === 0 ? 'block' : 'none';
+      if (note25) note25.style.display = activeBatch === '2025+' ? 'flex' : 'none';
     };
+
+    batchBtns.forEach(btn => btn.addEventListener('click', () => {
+      batchBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeBatch = btn.getAttribute('data-batch') || '2022-24';
+      activeCat = 'all';
+      tabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === 'all'));
+      updateTabCounts();
+      applyFilter();
+    }));
+
     tabs.forEach(t => t.addEventListener('click', () => {
       tabs.forEach(b => b.classList.remove('active'));
       t.classList.add('active');
       activeCat = t.getAttribute('data-category') || 'all';
       applyFilter();
     }));
+
     search?.addEventListener('input', () => {
       query = search.value.toLowerCase().trim();
       applyFilter();
     });
+
+    if (new URLSearchParams(window.location.search).get('batch')?.startsWith('2025')) {
+      document.querySelector<HTMLElement>('.mdc-batch-btn[data-batch="2025+"]')?.click();
+    }
   </script>
 </Layout>

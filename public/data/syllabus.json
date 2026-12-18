@@ -905,5 +905,167 @@
             "Download Santali",
             "Download Urdu"
         ]
+    },
+    {
+        "id": "syl-math-ug-2025",
+        "batch": "2025+",
+        "title": "B.Sc Mathematics Major Syllabus (2025+ Batch Revised NEP)",
+        "department": "Mathematics",
+        "semester": "Semesters 1–2 (Sem 3–8 Pattern Included)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF Files",
+        "description": "Revised Kolhan University FYUGP Mathematics Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Under the 2025+ NEP structure: Sem 1 has MJ-1, Sem 2 has MJ-2, Sem 3 has MJ-3 & MJ-4, Sem 4 has MJ-5 to MJ-7, Sem 5 has MJ-8 to MJ-11, Sem 6 has MJ-12 to MJ-15, Sem 7 has MJ-16 to MJ-18, and Sem 8 has MJ-19 & MJ-20 (+ Research/AMJ).",
+        "modules": [
+            "Sem 1: MJ-1",
+            "Sem 2: MJ-2",
+            "Sem 3: MJ-3, MJ-4",
+            "Sem 4: MJ-5, MJ-6, MJ-7",
+            "Sem 5: MJ-8, MJ-9, MJ-10, MJ-11 (+ IAP Internship)",
+            "Sem 6: MJ-12, MJ-13, MJ-14, MJ-15",
+            "Sem 7: MJ-16, MJ-17, MJ-18",
+            "Sem 8: MJ-19, MJ-20 (+ Research Dissertation RC or AMJ-1, AMJ-2, AMJ-3)"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1wicFvq-pIHHwJv0Cud_JRehg0Kk67x3T/view?usp=drive_link",
+            "https://drive.google.com/file/d/1dVbFDevqYyxhJETZ-7Ej-kb0sBQ2it0c/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (MJ-1)",
+            "Download Sem 2 (MJ-2)"
+        ]
+    },
+    {
+        "id": "syl-phy-ug-2025",
+        "batch": "2025+",
+        "title": "B.Sc Physics Major Syllabus (2025+ Batch Revised NEP)",
+        "department": "Physics",
+        "semester": "Semesters 1–4 PDFs (Sem 1–8 Structure)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF Files",
+        "description": "Revised Kolhan University FYUGP Physics Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Includes official PDFs for Sem 1 (MJ-1 Mechanics), Sem 2 (MJ-2 Basic Electronics), Sem 3 (MJ-3 & MJ-4), and Sem 4 (MJ-5, MJ-6 & MJ-7), along with the complete 8-semester paper breakdown.",
+        "modules": [
+            "Sem 1: MJ-1 (Mechanics)",
+            "Sem 2: MJ-2 (Basic Electronics)",
+            "Sem 3: MJ-3 (Mathematical Physics-I), MJ-4 (Elements of Modern Physics)",
+            "Sem 4: MJ-5 (Computational Physics), MJ-6 (Heat and Thermodynamics), MJ-7 (Electrodynamics)",
+            "Sem 5: MJ-8 (Classical Mechanics), MJ-9 (Quantum Mechanics-I), MJ-10 (Mathematical Physics-II), MJ-11 (Optics & Laser Physics), IAP (Internship)",
+            "Sem 6: MJ-12 (Atomic & Molecular Physics), MJ-13 (Solid State Physics), MJ-14 (Nuclear & Particle Physics), MJ-15 (Statistical Mechanics)",
+            "Sem 7: MJ-16 (Quantum Mechanics-II), MJ-17 (Mathematical Physics-III), MJ-18 (Modern Experimental Technique)",
+            "Sem 8: MJ-19 (Advanced Characterization Techniques), MJ-20 (Advanced Electronics) + RC Dissertation OR AMJ-1/2/3"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1dn0BeHJM-wcuKZoOSHdiqE9mDgtPANBO/view?usp=drive_link",
+            "https://drive.google.com/file/d/17DM8d4Nj7jQIyaMRatHLnFBTdjNI8WMY/view?usp=drive_link",
+            "https://drive.google.com/file/d/1zgiBBMX_Dl2ZqzxfAIp58KNqlRUb8h5e/view?usp=drive_link",
+            "https://drive.google.com/file/d/1718Ki3Jts5YVHIxly-JGrDB3jDCSoqTK/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (MJ-1)",
+            "Download Sem 2 (MJ-2)",
+            "Download Sem 3 (MJ-3 & MJ-4)",
+            "Download Sem 4 (MJ-5, MJ-6 & MJ-7)"
+        ]
+    },
+    {
+        "id": "syl-chem-ug-2025",
+        "batch": "2025+",
+        "title": "B.Sc Chemistry Major Syllabus (2025+ Batch Revised NEP)",
+        "department": "Chemistry",
+        "semester": "Semester 1 (Sem 1–8 Pattern Included)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF File",
+        "description": "Revised Kolhan University FYUGP Chemistry Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Semester 1 MJ-1 official PDF is live below; remaining semester PDFs will be added as released.",
+        "modules": [
+            "Sem 1: MJ-1",
+            "Sem 2: MJ-2",
+            "Sem 3: MJ-3, MJ-4",
+            "Sem 4: MJ-5, MJ-6, MJ-7",
+            "Sem 5: MJ-8, MJ-9, MJ-10, MJ-11 (+ IAP Internship)",
+            "Sem 6: MJ-12, MJ-13, MJ-14, MJ-15",
+            "Sem 7: MJ-16, MJ-17, MJ-18",
+            "Sem 8: MJ-19, MJ-20 (+ Research Dissertation RC or AMJ-1, AMJ-2, AMJ-3)"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1OpEk2wsiYglk3T6IPTnyrUghYyWdwO2T/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (MJ-1)"
+        ]
+    },
+    {
+        "id": "syl-chem-minor-2025",
+        "batch": "2025+",
+        "title": "Chemistry Associated Core (AC-1 / AC-2) Syllabus — 2025+ Batch",
+        "department": "Chemistry Minor",
+        "semester": "Semesters 1 & 2 (AC-1 / AC-2)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF File",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Chemistry (2025 & 2026 batches onwards). Under the 2025+ AC rules, Sem 1 (AC-1) and Sem 2 (AC-2) use the same Chemistry AC-1/2 syllabus PDF, and you must pick a different AC subject in Sem 2 than the one taken in Sem 1 (also distinct from your Major & MDC).",
+        "modules": [
+            "Sem 1 (AC-1) & Sem 2 (AC-2): Common AC-1/2 Chemistry Syllabus",
+            "Sem 3 (AC-3) & Sem 4 (AC-4): Common AC-3/4 Syllabus",
+            "Sem 5 (AC-5) & Sem 6 (AC-6): Common AC-5/6 Syllabus",
+            "Sem 7 (AC-7) & Sem 8 (AC-8): Common AC-7/8 Syllabus"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1xr_WR1TNolaUSVNYFJnjRvDtRRLm_kXl/view?usp=drive_link",
+            "https://drive.google.com/file/d/1xr_WR1TNolaUSVNYFJnjRvDtRRLm_kXl/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (AC-1)",
+            "Download Sem 2 (AC-2)"
+        ]
+    },
+    {
+        "id": "syl-math-minor-2025",
+        "batch": "2025+",
+        "title": "Mathematics Associated Core (AC-1 / AC-2) Syllabus — 2025+ Batch",
+        "department": "Mathematics Minor",
+        "semester": "Semesters 1 & 2 (AC-1 / AC-2)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF File",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Mathematics (2025 & 2026 batches onwards). Sem 1 (AC-1) and Sem 2 (AC-2) follow the exact same AC-1/2 syllabus PDF — both download buttons are provided below so you can pick your semester directly.",
+        "modules": [
+            "Sem 1 (AC-1) & Sem 2 (AC-2): Common AC-1/2 Mathematics Syllabus",
+            "Sem 3 (AC-3) & Sem 4 (AC-4): Common AC-3/4 Syllabus",
+            "Sem 5 (AC-5) & Sem 6 (AC-6): Common AC-5/6 Syllabus",
+            "Sem 7 (AC-7) & Sem 8 (AC-8): Common AC-7/8 Syllabus"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1ZCIiLdcKwjdJw7N-FPWhmdVcVEEInBbh/view?usp=drive_link",
+            "https://drive.google.com/file/d/1ZCIiLdcKwjdJw7N-FPWhmdVcVEEInBbh/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (AC-1)",
+            "Download Sem 2 (AC-2)"
+        ]
+    },
+    {
+        "id": "syl-phy-minor-2025",
+        "batch": "2025+",
+        "title": "Physics Associated Core (AC-1 to AC-4) Syllabus — 2025+ Batch",
+        "department": "Physics Minor",
+        "semester": "Semesters 1–4 (AC-1/2 & AC-3/4)",
+        "effectiveFrom": "2025 onwards",
+        "fileSize": "PDF Files",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Physics (2025 & 2026 batches onwards). Sem 1 & Sem 2 share the AC-1/2 (Mechanics) syllabus PDF, and Sem 3 & Sem 4 share the AC-3/4 (Electrodynamics) syllabus PDF.",
+        "modules": [
+            "Sem 1 (AC-1) & Sem 2 (AC-2): Mechanics (3+1 Credits)",
+            "Sem 3 (AC-3) & Sem 4 (AC-4): Electrodynamics (3+1 Credits)",
+            "Sem 5 (AC-5) & Sem 6 (AC-6): Solid State Physics (3+1 Credits)",
+            "Sem 7 (AC-7) & Sem 8 (AC-8): Thermal Physics (3+1 Credits)"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1TX9JEFLm3WoXdKKagcxMWlnHhUJ1QOX_/view?usp=drive_link",
+            "https://drive.google.com/file/d/1TX9JEFLm3WoXdKKagcxMWlnHhUJ1QOX_/view?usp=drive_link",
+            "https://drive.google.com/file/d/1A62YkJ2R8nJS58LjLuJNtRX7gUWgNzSB/view?usp=drive_link",
+            "https://drive.google.com/file/d/1A62YkJ2R8nJS58LjLuJNtRX7gUWgNzSB/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (AC-1: Mechanics)",
+            "Download Sem 2 (AC-2: Mechanics)",
+            "Download Sem 3 (AC-3: Electrodynamics)",
+            "Download Sem 4 (AC-4: Electrodynamics)"
+        ]
     }
 ]

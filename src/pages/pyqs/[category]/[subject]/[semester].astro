@@ -249,10 +249,11 @@ if (category === 'major') {
   if (mdcMatches.length === 0) {
     mdcMatches = mdcData.filter(m => m.name.toLowerCase().includes(subject));
   }
-  mdcMatches.forEach(m => {
+  mdcMatches.forEach((m: any) => {
+    const is25 = m.batch === '2025+';
     matchedSyllabi.push({
-      label: `${m.name} (MDC) Syllabus PDF`,
-      subtitle: `Common for Sem 1, 2 & 3 • ${m.category}`,
+      label: `${m.name} (MDC) Syllabus PDF${is25 ? ' — 2025+ Batch' : ''}`,
+      subtitle: `${is25 ? '2025+ Revised NEP' : '2022–24 Batch'} • Common for Sem 1, 2 & 3 • ${m.category}`,
       href: m.link,
       external: true
     });
@@ -290,16 +291,17 @@ if (category === 'major') {
     if (subject.includes('environmental')) return n.includes('environmental');
     return n.includes(subject);
   });
-  vacMatches.forEach(v => {
+  vacMatches.forEach((v: any) => {
+    const is25 = v.batch === '2025+';
     matchedSyllabi.push({
-      label: `${v.name} Syllabus PDF`,
-      subtitle: `${v.semester} • Value Added Course`,
+      label: `${v.name} Syllabus PDF${is25 ? ' (2025+ Batch)' : ''}`,
+      subtitle: `${v.semester} • ${is25 ? '2025+ Revised NEP' : '2022–24 Batch'} Value Added Course`,
       href: v.link,
       external: true
     });
   });
   matchedSyllabi.push({
-    label: 'All Kolhan University VAC Syllabi (Sem 1 & 4)',
+    label: 'All Kolhan University VAC Syllabi (2022–24 & 2025+)',
     subtitle: 'Understanding India, EVS, Yoga & Global Citizenship PDFs',
     href: `${baseUrl}/syllabus/vac/`,
     external: false
@@ -321,17 +323,18 @@ if (category === 'major') {
     if (subject.includes('mathematical')) return n.includes('mathematical');
     return n.includes(subject);
   });
-  secMatches.forEach(s => {
+  secMatches.forEach((s: any) => {
+    const is25 = s.batch === '2025+';
     matchedSyllabi.push({
-      label: `${s.name} Syllabus PDF`,
-      subtitle: `${s.semester} • Skill Enhancement Course`,
+      label: `${s.name} Syllabus PDF${is25 ? ' (2025+ Batch)' : ''}`,
+      subtitle: `${s.semester} • ${is25 ? '2025+ Revised NEP' : '2022–24 Batch'} Skill Enhancement Course`,
       href: s.link,
       external: true
     });
   });
   matchedSyllabi.push({
-    label: 'All Kolhan University SEC Syllabi (Sem 1–3)',
-    subtitle: 'Digital Education, Comm. Skills, News Writing & SEC-3',
+    label: 'All Kolhan University SEC Syllabi (2022–24 & 2025+)',
+    subtitle: 'Digital Education, Financial Literacy, Entrepreneurship & SEC-3',
     href: `${baseUrl}/syllabus/sec/`,
     external: false
   });

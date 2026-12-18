@@ -158,5 +158,17 @@
     "name": "Urdu",
     "category": "Languages",
     "link": "https://drive.google.com/file/d/1zZzaP7JCSIxxrNooAP53tRvVPnPrVvgb/view?usp=drive_link"
+  },
+  {
+    "name": "Mathematics",
+    "category": "Science",
+    "batch": "2025+",
+    "link": "https://drive.google.com/file/d/1T7xzWU031UnuSEfhye0VP_8ezWiwzj_a/view?usp=drive_link"
+  },
+  {
+    "name": "Physics",
+    "category": "Science",
+    "batch": "2025+",
+    "link": "https://drive.google.com/file/d/1RukFbUQEA9RBUzD79j1DEz0ZskVD6zLi/view?usp=drive_link"
   }
 ]

@@ -23,10 +23,13 @@ pyqsData.forEach((p: any) => {
 const secPyqSubjects = Array.from(secPyqMap.entries())
   .map(([subject, info]) => ({ subject, sems: info.sems.sort((a, b) => a - b), count: info.count }));
 
+const sec2022Count = secData.filter((i: any) => (i.batch || '2022-24') === '2022-24').length;
+const sec2025Count = secData.filter((i: any) => i.batch === '2025+').length;
+
 const faqItems = [
   {
     q: 'Which SEC papers are offered in Sem 1, Sem 2, and Sem 3 at Kolhan University?',
-    a: 'Sem 1 has SEC-1 Digital Education, Sem 2 offers SEC-2 News Writing & Reporting or Communication Skills & Personality Development, and Sem 3 has SEC-3 Mathematical & Computational Thinking and Analysis (common for all streams).'
+    a: 'For 2022–2024 batches: Sem 1 has SEC-1 Digital Education, Sem 2 offers News Writing & Reporting or Communication Skills & Personality Development, and Sem 3 has SEC-3 Mathematical & Computational Thinking. For 2025+ batches: Sem 1 has SEC-1 Digital Education, Sem 2 has SEC-2 Financial Literacy and Planning, and Sem 3 has SEC-3 Entrepreneurship Development.'
   },
   {
     q: 'What is the exam pattern and passing marks for SEC papers?',
@@ -80,24 +83,34 @@ const faqSchema = JSON.stringify({
     </div>
   </div>
 
-  <!-- All 4 SEC Items -->
+  <!-- SEC Items with Batch + Semester Switcher -->
   <section class="card" style="background: var(--bg-secondary); padding: 1rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+    <div class="sec-batch-bar">
+      <span class="sec-batch-label">🎓 Batch:</span>
+      <div class="sec-batch-seg">
+        <button type="button" class="sec-batch-btn active" data-batch="2022-24">2022–24 ({sec2022Count})</button>
+        <button type="button" class="sec-batch-btn" data-batch="2025+">2025+ ({sec2025Count}) <span class="sec-new-tag">NEW</span></button>
+      </div>
+    </div>
+
     <div class="sec-pill-row">
-      <button type="button" class="btn btn-secondary sec-p-tab sec-pill active" data-semester="all">All ({secData.length})</button>
+      <button type="button" class="btn btn-secondary sec-p-tab sec-pill active" data-semester="all" id="sec-all-pill">All ({sec2022Count})</button>
       <button type="button" class="btn btn-secondary sec-p-tab sec-pill" data-semester="Semester 1">Sem 1</button>
       <button type="button" class="btn btn-secondary sec-p-tab sec-pill" data-semester="Semester 2">Sem 2</button>
       <button type="button" class="btn btn-secondary sec-p-tab sec-pill" data-semester="Semester 3">Sem 3</button>
     </div>
 
     <div class="sec-wide-grid">
-      {secData.map(item => {
+      {secData.map((item: any) => {
+        const itemBatch = item.batch || '2022-24';
         const isSec3 = item.id === 'sec-3-mathematical-computational-thinking';
         return isSec3 ? (
           <a
             href={`${baseUrl}/syllabus/sec-3/`}
             class="card card-interactive sec-p-item"
             data-semester={item.semester}
-            style="padding: 0.72rem 0.85rem; display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-sm); text-decoration: none; color: inherit; border-color: rgba(251,191,36,0.35); min-width: 0;"
+            data-batch={itemBatch}
+            style={`padding: 0.72rem 0.85rem; display: ${itemBatch === '2022-24' ? 'flex' : 'none'}; align-items: center; justify-content: space-between; border-radius: var(--radius-sm); text-decoration: none; color: inherit; border-color: rgba(251,191,36,0.35); min-width: 0;`}
           >
             <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
               <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title={item.name}>
@@ -117,14 +130,15 @@ const faqSchema = JSON.stringify({
             rel="noopener noreferrer"
             class="card card-interactive sec-p-item"
             data-semester={item.semester}
-            style="padding: 0.72rem 0.85rem; display: flex; align-items: center; justify-content: space-between; border-radius: var(--radius-sm); text-decoration: none; color: inherit; min-width: 0;"
-            onclick={`if(window.trackDownload) window.trackDownload('syllabus', { subject: '${item.name}', category: 'SEC', semester: '${item.semester || 'Unknown'}', department: 'SEC' });`}
+            data-batch={itemBatch}
+            style={`padding: 0.72rem 0.85rem; display: ${itemBatch === '2022-24' ? 'flex' : 'none'}; align-items: center; justify-content: space-between; border-radius: var(--radius-sm); text-decoration: none; color: inherit; min-width: 0;`}
+            onclick={`if(window.trackDownload) window.trackDownload('syllabus', { subject: '${item.name} (${itemBatch})', category: 'SEC', semester: '${item.semester || 'Unknown'}', department: 'SEC' });`}
           >
             <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
               <span style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title={item.name}>
                 {item.name}
               </span>
-              <span style="font-size: 0.7rem; color: var(--text-secondary);">{item.semester}</span>
+              <span style="font-size: 0.7rem; color: var(--text-secondary);">{item.semester}{itemBatch === '2025+' ? ' • 2025+ Batch' : ''}</span>
             </div>
             <span style="color: var(--text-accent-amber); font-size: 0.95rem; margin-left: 0.45rem; flex-shrink: 0;">📥</span>
           </a>
@@ -136,8 +150,8 @@ const faqSchema = JSON.stringify({
   <!-- Past Batch Score Glimpse (SEC Comparison) -->
   <PastBatchScoreGlimpse mode="category" category="sec" marginTop="0" marginBottom="1.25rem" />
 
-  <!-- SEC-3 Handwritten Notes Promo Bar -->
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; border: 1px solid rgba(251,191,36,0.32); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.25rem; background: linear-gradient(135deg, rgba(251,191,36,0.08) 0%, var(--bg-secondary) 100%);">
+  <!-- SEC-3 Handwritten Notes Promo Bar (2022-24 Batch Sem 3) -->
+  <div id="sec3-2022-notes-bar" style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; border: 1px solid rgba(251,191,36,0.32); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 1.25rem; background: linear-gradient(135deg, rgba(251,191,36,0.08) 0%, var(--bg-secondary) 100%);">
     <div style="min-width: 0;">
       <div style="font-size: 0.88rem; font-weight: 800; color: var(--text-accent-amber); font-family: var(--font-display);">
         💻 SEC-3 Mathematical &amp; Computational Thinking Notes
@@ -238,6 +252,57 @@ const faqSchema = JSON.stringify({
   </section>
 
   <style>
+    .sec-batch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .sec-batch-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .sec-batch-seg {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .sec-batch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .sec-batch-btn.active {
+      background: var(--bg-secondary);
+      color: var(--text-accent-amber);
+      box-shadow: var(--shadow-sm);
+    }
+    .sec-new-tag {
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--text-accent-green);
+    }
     .sec-pill-row {
       display: flex;
       flex-wrap: nowrap;
@@ -285,15 +350,43 @@ const faqSchema = JSON.stringify({
   </style>
 
   <script>
+    const batchBtns = document.querySelectorAll('.sec-batch-btn');
     const tabs = document.querySelectorAll('.sec-p-tab');
     const items = document.querySelectorAll('.sec-p-item') as NodeListOf<HTMLElement>;
+    const allPill = document.getElementById('sec-all-pill');
+    const notesBar = document.getElementById('sec3-2022-notes-bar');
+
+    let activeBatch = '2022-24';
+    let activeSem = 'all';
+
+    function applySecFilters() {
+      let batchTotal = 0;
+      items.forEach(el => {
+        const b = el.getAttribute('data-batch') || '2022-24';
+        const s = el.getAttribute('data-semester') || '';
+        if (b === activeBatch) batchTotal++;
+        el.style.display = (b === activeBatch && (activeSem === 'all' || s === activeSem)) ? 'flex' : 'none';
+      });
+      if (allPill) allPill.textContent = `All (${batchTotal})`;
+      if (notesBar) notesBar.style.display = activeBatch === '2022-24' ? 'flex' : 'none';
+    }
+
+    batchBtns.forEach(btn => btn.addEventListener('click', () => {
+      batchBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeBatch = btn.getAttribute('data-batch') || '2022-24';
+      applySecFilters();
+    }));
+
     tabs.forEach(t => t.addEventListener('click', () => {
       tabs.forEach(b => b.classList.remove('active'));
       t.classList.add('active');
-      const sem = t.getAttribute('data-semester') || 'all';
-      items.forEach(el => {
-        el.style.display = (sem === 'all' || el.getAttribute('data-semester') === sem) ? 'flex' : 'none';
-      });
+      activeSem = t.getAttribute('data-semester') || 'all';
+      applySecFilters();
     }));
+
+    if (new URLSearchParams(window.location.search).get('batch')?.startsWith('2025')) {
+      document.querySelector<HTMLElement>('.sec-batch-btn[data-batch="2025+"]')?.click();
+    }
   </script>
 </Layout>

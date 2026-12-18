@@ -3,6 +3,7 @@
     "id": "vac-1a-understanding-india",
     "name": "VAC-1(A) Understanding India",
     "semester": "Semester 1",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/1AtFhJ9AL5mIA1oIkr7Dcx6i7ApULCBFt/view?usp=drive_link",
     "type": "VAC-1(A) (Compulsory)"
   },
@@ -10,6 +11,7 @@
     "id": "vac-1b-environmental-studies",
     "name": "VAC-1(B) Environmental Studies",
     "semester": "Semester 1",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/1EhHYSKL9ftUBnrluipkMK3uvLEXIO8Jg/view?usp=drive_link",
     "type": "VAC-1(B) (Choose One)"
   },
@@ -17,6 +19,7 @@
     "id": "vac-1b-health-wellness",
     "name": "VAC-1(B) Health & Wellness",
     "semester": "Semester 1",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/1ZBIo3VD5NvH6KxyC8qrVfvO7q_xJe3Ya/view?usp=drive_link",
     "type": "VAC-1(B) (Choose One)"
   },
@@ -24,6 +27,7 @@
     "id": "vac-1b-yoga",
     "name": "VAC-1(B) Yoga",
     "semester": "Semester 1",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/1_vxS1HxTYzrI5WAdzlkvFBGg01Nn_Ffd/view?usp=drive_link",
     "type": "VAC-1(B) (Choose One)"
   },
@@ -31,6 +35,7 @@
     "id": "vac-2-global-citizenship",
     "name": "VAC-2 Global Citizenship (English)",
     "semester": "Semester 4",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/14U_fbWZ6ALUUoM4YrPAzio0wlVsPVm4r/view?usp=drive_link",
     "type": "VAC-2 (Compulsory) • English"
   },
@@ -38,7 +43,32 @@
     "id": "vac-2-global-citizenship-hindi",
     "name": "VAC-2 Global Citizenship (Hindi)",
     "semester": "Semester 4",
+    "batch": "2022-24",
     "link": "https://drive.google.com/file/d/1_fbAqjsd3PBz61fZEthsJLMne6koaHIU/view?usp=drive_link",
     "type": "VAC-2 (Compulsory) • Hindi (AI Translated)"
+  },
+  {
+    "id": "vac-2025-1-understanding-india",
+    "name": "VAC-1 Understanding India",
+    "semester": "Semester 1",
+    "batch": "2025+",
+    "link": "https://drive.google.com/file/d/1hfHetlcrs915Kcg6UHIoRr1ScHNBnegO/view?usp=drive_link",
+    "type": "VAC-1 (Compulsory • 2025+ Batch)"
+  },
+  {
+    "id": "vac-2025-2-health-wellness-yoga-sports",
+    "name": "VAC-2 Health, Wellness, Yoga & Sports",
+    "semester": "Semester 2",
+    "batch": "2025+",
+    "link": "https://drive.google.com/file/d/1FOVtiZYpO43kaKqZCm2YVJMvDOFv-qWG/view?usp=drive_link",
+    "type": "VAC-2 (Compulsory • 2025+ Batch)"
+  },
+  {
+    "id": "vac-2025-3-environmental-studies",
+    "name": "VAC-3 Environmental Studies",
+    "semester": "Semester 4",
+    "batch": "2025+",
+    "link": "https://drive.google.com/file/d/1IKLngefBl40YFOVnwNUgiTqk942cEqLO/view?usp=drive_link",
+    "type": "VAC-3 (Compulsory • 2025+ Batch)"
   }
 ]
