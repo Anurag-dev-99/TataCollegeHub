@@ -163,13 +163,22 @@ gsc_service_account.json
 *service_account*.json
 *.bat
 
-# Documentation (local only)
+# Documentation & internal workspace folders (local only — keep README.md public)
+/*.md
+!/README.md
+PROJECT_CONTEXT.md
+RESULTS_PAGE_UPDATE.md
 ASTRO_REBUILD_SPEC.md
 Astro_Project_Handoff.md
 DATA_REGISTRY.md
 detailed_analysis.md
 ideas_and_todo.md
 TATA_COLLEGE_SEM7_ANOMALY_REPORT.md
+.astro/
+.agents/
+trackers/
+_local_archive/
+
 # Result PDFs & compiled files
 public/pdfs/
 __pycache__/
