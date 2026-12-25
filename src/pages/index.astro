@@ -270,7 +270,63 @@ const hubListSchema = JSON.stringify({
     </div>
   </section>
 
-  <!-- 3. LIVE IST COLLEGE OPEN/CLOSED HOLIDAY BAR (cleanly visible on Screen 1) -->
+  <!-- 3. 2025 BATCH SEMESTER 1 RESULT LIVE NOTICE (Hosted on KolhanResult.in) -->
+  <section style="margin-bottom: 0.9rem;">
+    <div style="border-radius: 16px; padding: 0.85rem 0.9rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.03) 100%); border: 1px solid rgba(16, 185, 129, 0.42); box-shadow: 0 8px 24px -12px rgba(16, 185, 129, 0.25); display: flex; flex-direction: column; gap: 0.55rem;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: nowrap;">
+        <span style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.6rem; font-weight: 850; background: #10b981; color: #051b11; border-radius: 20px; padding: 2px 8px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;">
+          🟢 Result Live · 2025–29 Batch
+        </span>
+        <span style="font-size: 0.64rem; font-weight: 800; color: var(--text-accent-green); white-space: nowrap;">
+          All 37 Colleges
+        </span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.18rem;">
+        <h2 style="font-size: 0.94rem; font-weight: 850; color: var(--text-primary); font-family: var(--font-display); line-height: 1.28; margin: 0;">
+          2025 Batch Semester 1 Result Added on KolhanResult.in
+        </h2>
+        <p style="font-size: 0.74rem; color: var(--text-secondary); line-height: 1.44; margin: 0;">
+          Sem 1 results for the new 2025–29 NEP batch are hosted directly on <strong style="color: var(--text-primary);">KolhanResult.in</strong> (not inside KolhanHub&apos;s older result section). Check your marksheet, college ranks &amp; toppers below:
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 0.45rem; width: 100%;">
+        <a
+          href="https://kolhanresult.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="if(window.trackDownload) window.trackDownload('note', { subject: '2025 Sem 1 Result Home', language: 'Home Quick Click', category: 'Home Result', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','kolhanresult_click',{location:'home_2025_notice',target:'home'});"
+          style="display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; width: 100%; padding: 0.56rem 0.85rem; border-radius: 10px; background: #10b981; border: 1px solid #10b981; color: #051b11; font-size: 0.78rem; font-weight: 850; text-decoration: none; text-align: center;"
+        >
+          🔍 Check 2025 Sem 1 Result <ExternalLink size={13} />
+        </a>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; width: 100%;">
+          <a
+            href="https://kolhanresult.in/leaderboard?batch=2025&sem=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="if(typeof window.gtag==='function') window.gtag('event','kolhanresult_click',{location:'home_2025_notice',target:'leaderboard_2025_sem1'});"
+            style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.5rem 0.45rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid rgba(16, 185, 129, 0.38); color: var(--text-accent-green); font-size: 0.72rem; font-weight: 800; text-decoration: none; min-width: 0; text-align: center; white-space: nowrap;"
+          >
+            🏆 Sem 1 Leaderboard ↗
+          </a>
+          <a
+            href="https://kolhanresult.in/colleges"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="if(typeof window.gtag==='function') window.gtag('event','kolhanresult_click',{location:'home_2025_notice',target:'colleges'});"
+            style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.5rem 0.45rem; border-radius: 10px; background: var(--bg-secondary); border: 1px solid rgba(16, 185, 129, 0.38); color: var(--text-accent-green); font-size: 0.72rem; font-weight: 800; text-decoration: none; min-width: 0; text-align: center; white-space: nowrap;"
+          >
+            🏛️ College Wise ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LIVE IST COLLEGE OPEN/CLOSED HOLIDAY BAR -->
   <section style="margin-bottom: 1rem;">
     <a
       id="home-college-status"
@@ -337,7 +393,7 @@ const hubListSchema = JSON.stringify({
     })();
   </script>
 
-  <!-- 4. EARN MONEY BY SELLING NOTES CARD (links to /sell-notes/ + WhatsApp) -->
+  <!-- 5. EARN MONEY BY SELLING NOTES CARD (links to /sell-notes/ + WhatsApp) -->
   <section style="margin-bottom: 1rem;">
     <div style="border: 1.5px dashed rgba(168, 85, 247, 0.45); border-radius: 14px; padding: 0.85rem 0.9rem; background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(16, 185, 129, 0.04) 100%); display: flex; flex-direction: column; gap: 0.5rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: nowrap;">
@@ -371,8 +427,8 @@ const hubListSchema = JSON.stringify({
     </div>
   </section>
 
-  <!-- 5. SEM 3 NOTES & EXAM PREP SPOTLIGHT (Protected) -->
-  <section style="margin-bottom: 1rem; width: 100%;">
+  <!-- 6. SEM 3 NOTES & EXAM PREP SPOTLIGHT (Protected) -->
+  <section style="margin-bottom: 1.25rem; width: 100%;">
     <div style="border-radius: 16px; padding: 0.85rem; background: var(--bg-secondary); border: 1px solid rgba(245, 158, 11, 0.38); box-shadow: 0 8px 24px -10px rgba(245, 158, 11, 0.2); display: flex; flex-direction: column; gap: 0.7rem;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: nowrap;">
         <div style="display: flex; align-items: center; gap: 0.35rem; min-width: 0;">
@@ -489,29 +545,6 @@ const hubListSchema = JSON.stringify({
     </div>
   </section>
 
-  <!-- 6. SEMESTER 7 RESULT RELEASED BANNER -->
-  <section style="margin-bottom: 1.25rem;">
-    <a
-      href="https://kolhanresult.in/"
-      target="_blank"
-      rel="noopener noreferrer"
-      onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Sem 7 Result KolhanResult', language: 'Home Quick Click', category: 'Home Result', medium: 'HOME' });"
-      style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; padding: 0.8rem 0.9rem; border-radius: 14px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 100%); border: 1px solid rgba(16, 185, 129, 0.4); text-decoration: none;"
-    >
-      <div style="display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1 1 200px;">
-        <span style="font-size: 0.62rem; font-weight: 800; color: var(--text-accent-green); letter-spacing: 0.03em; text-transform: uppercase;">
-          🟢 Sem 7 Result Live · 2022–26 Batch
-        </span>
-        <span style="font-size: 0.84rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); line-height: 1.3;">
-          All Kolhan University Colleges · Search by Roll No. or Name
-        </span>
-      </div>
-      <span style="display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.45rem 0.85rem; border-radius: 20px; background: #10b981; color: #051b11; font-size: 0.72rem; font-weight: 850; white-space: nowrap; flex-shrink: 0;">
-        Check on KolhanResult <ExternalLink size={12} />
-      </span>
-    </a>
-  </section>
-
   <!-- 7. KOLHANRESULT.IN COMPANION PORTAL -->
   <section style="margin-bottom: 1.25rem;">
     <div style="border-radius: 16px; overflow: hidden; background: var(--bg-secondary); border: 1px solid rgba(99, 102, 241, 0.35); box-shadow: 0 8px 24px -12px rgba(99, 102, 241, 0.22);">
@@ -521,7 +554,7 @@ const hubListSchema = JSON.stringify({
             🏆 KolhanResult.in
           </span>
           <span style="font-size: 0.62rem; font-weight: 800; color: var(--text-accent-green); background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 2px 8px;">
-            1.25L+ Students · 37 Colleges
+            1.42L+ Students · 37 Colleges
           </span>
         </div>
         <h2 style="font-size: 0.98rem; font-weight: 850; font-family: var(--font-display); color: var(--text-primary); margin: 0; line-height: 1.3;">
@@ -554,7 +587,7 @@ const hubListSchema = JSON.stringify({
             <span style="font-size: 0.95rem;">🏛️</span>
             <span class="home-kr-lbl">37 Colleges</span>
           </a>
-          <a href="https://kolhanresult.in/leaderboard" target="_blank" rel="noopener noreferrer" class="home-kr-tile">
+          <a href="https://kolhanresult.in/leaderboard?batch=2025&sem=1" target="_blank" rel="noopener noreferrer" class="home-kr-tile">
             <span style="font-size: 0.95rem;">🏆</span>
             <span class="home-kr-lbl">Toppers</span>
           </a>
