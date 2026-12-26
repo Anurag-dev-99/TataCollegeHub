@@ -12,6 +12,9 @@ const sec3Pyqs = pyqsData.filter(p => p.category === 'SEC' && p.semester === 3 &
 const sec3Note = notesData.products.find(n => n.id === 'sec3-mathematical-computational-thinking');
 const notesWaLink = (item: string, price: number) =>
   `https://api.whatsapp.com/send?phone=${notesData.whatsapp}&text=${encodeURIComponent(`Hi KolhanHub! 👋 I want to buy: ${item} – ₹${price}. Please send the payment QR.`)}`;
+// FREE EXCHANGE EXPERIMENT — 1-tap pre-filled WhatsApp (same message as /notes/)
+const notesFreeWaLink = (n: { title: string; course: string }) =>
+  `https://api.whatsapp.com/send?phone=${notesData.whatsapp}&text=${encodeURIComponent(`Hi KolhanHub! 🎁 I want ${n.title} (${n.course}) notes FREE by sharing a PYQ / Notes / Solution PDF that is not on KolhanHub yet.`)}`;
 
 const sec3PyqUrl = `${baseUrl}/pyqs/sec/mathematical%20&%20computational%20thinking%20and%20analysis/3/`;
 
@@ -179,6 +182,18 @@ const faqSchema = JSON.stringify({
             style="font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-decoration: none; white-space: nowrap; padding: 4px 6px;"
           >
             See Sem 3 Notes &amp; Bundles →
+          </a>
+        </div>
+        <!-- FREE EXCHANGE EXPERIMENT -->
+        <div style="flex: 1 1 100%; min-width: 0;">
+          <a
+            href={notesFreeWaLink(sec3Note)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick={`if(window.trackDownload) window.trackDownload('note', { subject: '${sec3Note.title}', language: 'Free Exchange (₹0)', category: '${sec3Note.course}', medium: 'SEC3_SYLLABUS_PAGE' }); if(typeof window.gtag==='function') window.gtag('event','notes_trade_free',{ notes_id: '${sec3Note.id}', page: 'syllabus_sec3' });`}
+            style="display: inline-flex; align-items: center; gap: 0.3rem; max-width: 100%; box-sizing: border-box; font-size: 0.72rem; font-weight: 800; line-height: 1.3; color: var(--text-accent-green); text-decoration: none; background: rgba(16,185,129,0.1); border: 1px dashed rgba(16,185,129,0.55); border-radius: 20px; padding: 5px 12px;"
+          >
+            🎁 ₹39 or FREE (Share 1 missing paper) →
           </a>
         </div>
       </div>

@@ -268,7 +268,7 @@ const hubListSchema = JSON.stringify({
 
     <!-- Utility Pills Row -->
     <div style="display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap;">
-      <a href={`${baseUrl}/holiday-list/`} class="home-util-pill">📅 Holiday List 2027</a>
+      <a href={`${baseUrl}/holiday-list/`} class="home-util-pill home-gold-pill">📅 Holiday List 2027</a>
       <a href={`${baseUrl}/cgpa/`} class="home-util-pill">🧮 CGPA Calc</a>
       <a href={`${baseUrl}/recheck/`} class="home-util-pill">🔁 Recheck Guide</a>
       <a href="https://www.kolhanuniversity.ac.in/event-and-news" target="_blank" rel="noopener noreferrer" class="home-util-pill">📰 KU News ↗</a>
@@ -276,6 +276,16 @@ const hubListSchema = JSON.stringify({
       <a href={`${baseUrl}/faq/`} class="home-util-pill">❓ FAQ</a>
       <a href={`${baseUrl}/ideas/`} class="home-util-pill home-ideas-pill">
         <span>💡 Vote Ideas</span>
+        <span class="home-ideas-new">NEW</span>
+        <span aria-hidden="true" style="font-size: 0.74rem; line-height: 1;">→</span>
+      </a>
+      <!-- FREE EXCHANGE EXPERIMENT -->
+      <a
+        href={`${baseUrl}/notes/`}
+        class="home-util-pill home-ideas-pill"
+        onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Notes Free Pill', language: 'Home Quick Click', category: 'Home Free Exchange', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','notes_banner_click',{page:'home',item:'hero_free_pill'});"
+      >
+        <span>🎁 Notes Free</span>
         <span class="home-ideas-new">NEW</span>
         <span aria-hidden="true" style="font-size: 0.74rem; line-height: 1;">→</span>
       </a>
@@ -458,7 +468,7 @@ const hubListSchema = JSON.stringify({
           </h2>
         </div>
         <span style="font-size: 0.58rem; font-weight: 800; color: var(--text-accent-green); background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 20px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0;">
-          Free Sample Inside
+          🎁 ₹39 or Get FREE
         </span>
       </div>
 
@@ -502,8 +512,8 @@ const hubListSchema = JSON.stringify({
             onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'SEC-3 Notes', language: 'Home Quick Click', category: 'Home SEC-3', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','notes_banner_click',{page:'home',item:'sec3'});"
             style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0.45rem 0.25rem; border-radius: 10px; background: #f59e0b; border: 1px solid #f59e0b; color: #0b0b12; text-decoration: none; min-width: 0; text-align: center;"
           >
-            <span style="font-size: 0.55rem; font-weight: 800; color: #0b0b12; opacity: 0.82; line-height: 1.1;">SEC-3</span>
-            <span style="font-size: 0.69rem; font-weight: 850; line-height: 1.2; white-space: nowrap;">✍️ Notes ₹39</span>
+            <span style="font-size: 0.55rem; font-weight: 800; color: #0b0b12; opacity: 0.82; line-height: 1.1; white-space: nowrap;">₹39 · or FREE</span>
+            <span style="font-size: 0.69rem; font-weight: 850; line-height: 1.2; white-space: nowrap;">✍️ Get Notes</span>
           </a>
         </div>
       </div>
@@ -543,8 +553,8 @@ const hubListSchema = JSON.stringify({
             onclick="if(window.trackDownload) window.trackDownload('note', { subject: 'Maths MJ-04 & MJ-05 Notes', language: 'Home Quick Click', category: 'Home Maths', medium: 'HOME' }); if(typeof window.gtag==='function') window.gtag('event','notes_banner_click',{page:'home',item:'maths'});"
             style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0.45rem 0.25rem; border-radius: 10px; background: #6366f1; border: 1px solid #6366f1; color: #ffffff; text-decoration: none; min-width: 0; text-align: center;"
           >
-            <span style="font-size: 0.55rem; font-weight: 700; color: #e0e7ff; line-height: 1.1;">MJ-04 &amp; 05</span>
-            <span style="font-size: 0.69rem; font-weight: 850; line-height: 1.2; white-space: nowrap;">✍️ Notes ₹39</span>
+            <span style="font-size: 0.55rem; font-weight: 700; color: #e0e7ff; line-height: 1.1; white-space: nowrap;">₹39 · or FREE</span>
+            <span style="font-size: 0.69rem; font-weight: 850; line-height: 1.2; white-space: nowrap;">✍️ Get Notes</span>
           </a>
         </div>
       </div>
@@ -1341,17 +1351,21 @@ const hubListSchema = JSON.stringify({
       text-decoration: none;
       white-space: nowrap;
     }
+    .home-gold-pill,
     .home-ideas-pill {
-      gap: 0.42rem;
-      padding: 5px 15px;
-      font-size: 0.72rem;
-      font-weight: 800;
       color: #92400e;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(254, 243, 199, 0.7) 100%);
       border: 1px solid rgba(217, 119, 6, 0.48);
       box-shadow: 0 2px 10px -2px rgba(217, 119, 6, 0.18);
       transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .home-ideas-pill {
+      gap: 0.34rem;
+      padding: 4px 11px;
+      font-size: 0.71rem;
+      font-weight: 800;
+    }
+    .home-gold-pill:hover,
     .home-ideas-pill:hover {
       border-color: rgba(245, 158, 11, 0.8);
       transform: translateY(-1px);
@@ -1360,15 +1374,16 @@ const hubListSchema = JSON.stringify({
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.53rem;
+      font-size: 0.52rem;
       font-weight: 900;
       letter-spacing: 0.05em;
       line-height: 1;
-      padding: 2.5px 6px;
+      padding: 2px 5.5px;
       border-radius: 999px;
       background: #d97706;
       color: #ffffff;
     }
+    html[data-theme="dark"] .home-gold-pill,
     html[data-theme="dark"] .home-ideas-pill {
       color: #fde68a;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0.06) 100%);

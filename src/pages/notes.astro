@@ -11,6 +11,10 @@ const waLink = (item: string, price: number) =>
     `Hi KolhanHub! 👋 I want to buy: ${item} – ₹${price}. Please send the payment QR.`
   )}`;
 
+// FREE EXCHANGE EXPERIMENT — 1-tap pre-filled WhatsApp message (no placeholders for the student to edit)
+const freeWaLink = (msg: string) =>
+  `https://api.whatsapp.com/send?phone=${whatsapp}&text=${encodeURIComponent(msg)}`;
+
 const productById = Object.fromEntries(products.map((p) => [p.id, p]));
 ---
 
@@ -37,19 +41,30 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
     </p>
   </div>
 
+  <!-- FREE EXCHANGE EXPERIMENT -->
+  <div id="free-exchange" style="scroll-margin-top: 90px; margin-bottom: 1.25rem; border: 1px solid rgba(16,185,129,0.42); border-radius: var(--radius-sm); padding: 0.9rem 1rem; background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(245,158,11,0.07) 100%); display: flex; flex-direction: column; gap: 0.45rem; min-width: 0;">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 0.5rem; flex-wrap: wrap;">
+      <div style="font-size: 0.95rem; font-weight: 850; color: var(--text-accent-green); font-family: var(--font-display); min-width: 0;">🎁 Get Any ₹39 Note for FREE</div>
+      <span style="font-size: 0.6rem; font-weight: 800; color: var(--text-accent-amber); background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); border-radius: 20px; padding: 2px 8px; white-space: nowrap;">₹0 · No payment</span>
+    </div>
+    <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">
+      Have a clean PYQ, 2025+ Syllabus, Solved Paper, or Notes not on KolhanHub yet? Share <strong style="color: var(--text-primary);">1 missing PDF</strong> on WhatsApp &amp; unlock any Sem 3 Note <strong style="color: var(--text-accent-green);">FREE!</strong>
+    </p>
+    <div style="font-size: 0.7rem; color: var(--text-tertiary); line-height: 1.45;">👇 Tap <strong style="color: var(--text-accent-green);">🎁 Get FREE</strong> on any note below · In a hurry? Pay ₹39 for instant delivery.</div>
+  </div>
+  <!-- /FREE EXCHANGE EXPERIMENT -->
+
   <!-- How it works -->
   <div style="margin-bottom: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.85rem 1rem; background: rgba(0,0,0,0.12);">
-    <div style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); margin-bottom: 0.5rem;">How it works</div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.75rem; color: var(--text-secondary);">
-      <span>1️⃣ Open the free sample</span>
-      <span>2️⃣ Tap “Get notes” → WhatsApp opens</span>
-      <span>3️⃣ Pay via UPI QR</span>
-      <span>4️⃣ Get the full PDF on WhatsApp</span>
+    <div style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); margin-bottom: 0.5rem;">How it works · 2 ways</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0.5rem 1.25rem; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5;">
+      <div style="min-width: 0;"><strong style="color: var(--text-primary);">💳 Pay ₹39</strong> — Check the free sample → tap “Get notes” → pay via UPI QR → full PDF on WhatsApp instantly.</div>
+      <div style="min-width: 0;"><strong style="color: var(--text-accent-green);">🎁 Get it FREE</strong> — Tap “Get FREE” → share 1 missing PYQ / notes PDF on WhatsApp → we unlock your note.</div>
     </div>
   </div>
 
   <!-- Products -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
     {products.filter((p) => p.available).map((p) => (
       <div id={p.id} style={`scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 0.75rem; border: 1px solid ${p.color}33; border-radius: var(--radius-sm); padding: 1rem; background: linear-gradient(135deg, ${p.color}0d 0%, rgba(0,0,0,0.12) 100%);`}>
         <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;">
@@ -63,7 +78,8 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
           <div style="font-size: 1.15rem; font-weight: 850; color: var(--text-primary); white-space: nowrap;">₹{p.price}</div>
         </div>
         <p style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">{p.description}</p>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: auto;">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: auto; min-width: 0;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <a href={p.demoUrl} target="_blank" rel="noopener noreferrer"
              data-notes-event="notes_sample" data-notes-id={p.id}
              data-sheet-subject={p.title} data-sheet-action="Free Sample" data-sheet-category={p.course}
@@ -76,6 +92,14 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
              style={`flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 800; color: #0b0b12; text-decoration: none; background: ${p.color}; border: 1px solid ${p.color}; border-radius: 20px; padding: 6px 12px; white-space: nowrap;`}>
             <MessageCircle size="14" /> Get notes · ₹{p.price}
           </a>
+        </div>
+        <!-- FREE EXCHANGE EXPERIMENT -->
+        <a href={freeWaLink(`Hi KolhanHub! 🎁 I want ${p.title} (${p.course}) notes FREE by sharing a PYQ / Notes / Solution PDF that is not on KolhanHub yet.`)} target="_blank" rel="noopener noreferrer"
+           data-notes-event="notes_trade_free" data-notes-id={p.id}
+           data-sheet-subject={p.title} data-sheet-action="Free Exchange (₹0)" data-sheet-category={p.course}
+           style="display: flex; align-items: center; justify-content: center; gap: 0.35rem; width: 100%; box-sizing: border-box; min-width: 0; font-size: 0.74rem; font-weight: 800; line-height: 1.3; text-align: center; color: var(--text-accent-green); text-decoration: none; background: rgba(16,185,129,0.1); border: 1px dashed rgba(16,185,129,0.6); border-radius: 20px; padding: 7px 12px;">
+          🎁 Get FREE — Share 1 Missing Paper / Note →
+        </a>
         </div>
         {p.pyqPage && (
           <a href={`${baseUrl}${p.pyqPage}`} style="font-size: 0.7rem; color: var(--text-tertiary); text-decoration: underline;">Free PYQs for this paper →</a>
@@ -105,6 +129,15 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
                  data-sheet-subject={b.title} data-sheet-action={`Get Combo (₹${b.price})`} data-sheet-category="Bundle"
                  style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 800; color: #0b0b12; text-decoration: none; background: #fbbf24; border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
                 <MessageCircle size="14" /> Get combo
+              </a>
+            </div>
+            <!-- FREE EXCHANGE EXPERIMENT -->
+            <div style="flex: 1 1 100%; min-width: 0;">
+              <a href={freeWaLink(`Hi KolhanHub! 🎁 I want ${b.title} FREE by sharing 2 missing papers / notes PDFs not on KolhanHub yet.`)} target="_blank" rel="noopener noreferrer"
+                 data-notes-event="notes_trade_free" data-notes-id={b.id}
+                 data-sheet-subject={b.title} data-sheet-action="Free Exchange (₹0)" data-sheet-category="Bundle"
+                 style="display: inline-flex; align-items: center; gap: 0.3rem; max-width: 100%; box-sizing: border-box; font-size: 0.7rem; font-weight: 800; line-height: 1.3; color: var(--text-accent-green); text-decoration: none; background: rgba(16,185,129,0.1); border: 1px dashed rgba(16,185,129,0.55); border-radius: 20px; padding: 4px 11px;">
+                🎁 Or unlock FREE (share 2 missing papers) →
               </a>
             </div>
           </div>
