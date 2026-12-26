@@ -274,7 +274,11 @@ const hubListSchema = JSON.stringify({
       <a href="https://www.kolhanuniversity.ac.in/event-and-news" target="_blank" rel="noopener noreferrer" class="home-util-pill">📰 KU News ↗</a>
       <a href={`${baseUrl}/exam-archive/`} class="home-util-pill">🗂 Exam Archive</a>
       <a href={`${baseUrl}/faq/`} class="home-util-pill">❓ FAQ</a>
-      <a href={`${baseUrl}/ideas/`} class="home-util-pill">💡 Vote Ideas</a>
+      <a href={`${baseUrl}/ideas/`} class="home-util-pill home-ideas-pill">
+        <span>💡 Vote Ideas</span>
+        <span class="home-ideas-new">NEW</span>
+        <span aria-hidden="true" style="font-size: 0.74rem; line-height: 1;">→</span>
+      </a>
     </div>
   </section>
 
@@ -1328,6 +1332,44 @@ const hubListSchema = JSON.stringify({
       padding: 4px 9px;
       text-decoration: none;
       white-space: nowrap;
+    }
+    .home-ideas-pill {
+      gap: 0.42rem;
+      padding: 5px 15px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #92400e;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(254, 243, 199, 0.7) 100%);
+      border: 1px solid rgba(217, 119, 6, 0.48);
+      box-shadow: 0 2px 10px -2px rgba(217, 119, 6, 0.18);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .home-ideas-pill:hover {
+      border-color: rgba(245, 158, 11, 0.8);
+      transform: translateY(-1px);
+    }
+    .home-ideas-new {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.53rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      padding: 2.5px 6px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .home-ideas-pill {
+      color: #fde68a;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(245, 158, 11, 0.06) 100%);
+      border-color: rgba(245, 158, 11, 0.48);
+      box-shadow: 0 2px 12px -2px rgba(245, 158, 11, 0.22);
+    }
+    html[data-theme="dark"] .home-ideas-new {
+      background: #f59e0b;
+      color: #090d16;
     }
 
     .home-kr-tile {
