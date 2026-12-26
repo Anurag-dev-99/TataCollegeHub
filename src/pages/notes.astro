@@ -126,20 +126,17 @@ const productById = Object.fromEntries(products.map((p) => [p.id, p]));
   </div>
 
   <!-- Earn with your notes -->
-  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; border: 1px dashed rgba(167,139,250,0.35); border-radius: var(--radius-sm); padding: 0.85rem 1rem; background: rgba(167,139,250,0.04);">
-    <div style="min-width: 0;">
-      <div style="font-size: 0.85rem; font-weight: 800; color: #a78bfa;">✍️ Have good notes? Earn with KolhanHub</div>
-      <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Share your notes and get a share of every sale. Thousands of Kolhan students visit this site.</div>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; border: 1px solid rgba(16,185,129,0.35); border-radius: var(--radius-sm); padding: 0.85rem 1rem; background: linear-gradient(135deg, rgba(16,185,129,0.09) 0%, rgba(16,185,129,0.02) 100%);">
+    <div style="min-width: 0; flex: 1 1 220px;">
+      <div style="font-size: 0.85rem; font-weight: 800; color: var(--text-primary);">✍️ Have good notes? Earn with KolhanHub</div>
+      <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 3px; line-height: 1.45;">Get <strong style="color: var(--text-accent-green);">₹200</strong> for each Major paper &amp; <strong style="color: var(--text-accent-green);">₹100</strong> for each Minor/AC, MDC, AEC, SEC or VAC paper.</div>
     </div>
     <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-      <a href={`${baseUrl}/sell-notes/`} style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; color: var(--text-primary); text-decoration: none; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
-        Why &amp; How It Works →
-      </a>
       <a href={`https://api.whatsapp.com/send?phone=${whatsapp}&text=${encodeURIComponent('Hi KolhanHub! ✍️ I have notes I would like to share/sell on KolhanHub.')}`} target="_blank" rel="noopener noreferrer"
          data-notes-event="notes_creator" data-notes-id="creator"
          data-sheet-subject="Creator Inquiry" data-sheet-action="Sell Notes Contact" data-sheet-category="Creator"
-         style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; color: #a78bfa; text-decoration: none; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.3); border-radius: 20px; padding: 6px 12px; white-space: nowrap;">
-        <MessageCircle size="14" /> Contact us
+         style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 800; color: #ffffff; text-decoration: none; background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 20px; padding: 7px 14px; white-space: nowrap;">
+        <MessageCircle size="14" /> Sell on WhatsApp
       </a>
     </div>
   </div>
