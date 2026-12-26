@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ku-live-calendar",
+    "emoji": "📅",
+    "tag": "Homepage Tool",
+    "status": "voting",
+    "featured": true,
+    "title": "All-in-One KU Live Calendar (Exams, Holidays & Events)",
+    "description": "An interactive calendar on the homepage showing external exam dates with timings, official holidays, and upcoming university/college events (like National Mathematics Day & seminars) — tap any event to open its official notice."
+  },
+  {
+    "id": "teacher-appreciation",
+    "emoji": "🙏",
+    "tag": "College Culture",
+    "status": "voting",
+    "featured": false,
+    "title": "Teacher Appreciation Wall",
+    "description": "A positive section where students can appreciate college professors who teach really well — letting great teachers see how much students value their dedication."
+  },
+  {
+    "id": "ku-problem-desk",
+    "emoji": "🛠️",
+    "tag": "Student Help",
+    "status": "voting",
+    "featured": false,
+    "title": "College & University Problem Desk (Save Trips to Chaibasa)",
+    "description": "A place to report college or university issues (marksheet errors, portal glitches, department problems) so students near Kolhan University HQ can highlight them to university officials — getting issues fixed without distant students travelling to Chaibasa."
+  },
+  {
+    "id": "freshers-city-guide",
+    "emoji": "🏠",
+    "tag": "Save Money & Time",
+    "status": "voting",
+    "featured": false,
+    "title": "Student Survival Guide (Mess, Hostels, Rooms & Cheap Shops)",
+    "description": "Everything useful on one page — affordable hostels, rent rooms/PGs, mess, coaching, cheap/second-hand book shops, and college uniform shops so new students save money and time."
+  },
+  {
+    "id": "local-promotions-page",
+    "emoji": "🤝",
+    "tag": "Keep KolhanHub Free",
+    "status": "voting",
+    "featured": false,
+    "title": "Local Coaching & Student Shops Promotion Page",
+    "description": "A separate promotional page where local coaching centres, shops, and creators can promote their services — helping cover our website costs so KolhanHub stays 100% free for students without burning our personal savings."
+  }
+]

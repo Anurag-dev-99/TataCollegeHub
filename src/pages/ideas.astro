@@ -1,0 +1,405 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IdeaVoteCard from '../components/IdeaVoteCard.astro';
+import ideasData from '../../public/data/ideas.json';
+
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Featured idea first, then keep JSON order
+const ideas = [...ideasData].sort((a: any, b: any) => Number(!!b.featured) - Number(!!a.featured));
+const votingCount = ideas.filter((i: any) => i.status === 'voting').length;
+---
+
+<Layout
+  title="Vote Next Feature on KolhanHub — Student Ideas Lab"
+  rawTitle={true}
+  description="Vote on the next free tool for Kolhan University students on KolhanHub. Live votes, no login — send a private note or pitch your own idea to our team."
+  keywords="KolhanHub ideas, KolhanHub feature voting, Kolhan University student ideas, Kolhan University calendar, Kolhan University student problems, KolhanHub feedback"
+  activeTab="ideas"
+>
+  <div class="ideas-page">
+    <!-- HERO -->
+    <section class="ideas-hero">
+      <span class="ideas-pill">💡 Student Ideas Lab</span>
+      <h1 class="ideas-h1">Vote What We Build Next</h1>
+      <p class="ideas-sub">
+        Tap 👍 or 👎 on each idea — vote counts are live for everyone. Any note you write goes
+        <strong>privately</strong> to the founder&apos;s team sheet and is never shown on the website.
+      </p>
+      <div class="ideas-chips">
+        <span class="ideas-chip">🗳️ {votingCount} ideas open</span>
+        <span class="ideas-chip">🙅 No login</span>
+        <span class="ideas-chip">🔒 Notes stay private</span>
+      </div>
+    </section>
+
+    <!-- IDEA CARDS -->
+    <section class="ideas-grid" aria-label="Ideas open for voting">
+      {ideas.map((idea: any) => <IdeaVoteCard idea={idea} headingTag="h2" />)}
+    </section>
+
+    <!-- PITCH YOUR OWN IDEA (private → StudentIdeas sheet) -->
+    <section class="ideas-pitch" aria-labelledby="pitch-heading">
+      <div class="ideas-pitch-head">
+        <h2 id="pitch-heading" class="ideas-pitch-title">💡 Have another idea? Tell us</h2>
+        <span class="ideas-pitch-badge">🔒 Private</span>
+      </div>
+      <p class="ideas-pitch-sub">
+        Something that would make student life at Kolhan University easier? Pitch it below — only our team can read it.
+      </p>
+
+      <form id="pitch-form" class="ideas-pitch-form" novalidate>
+        <label for="pitch-idea" class="ideas-visually-hidden">Your idea</label>
+        <textarea
+          id="pitch-idea"
+          class="ideas-input ideas-textarea"
+          maxlength="500"
+          rows="4"
+          required
+          placeholder="e.g. A page showing practical exam dates for every college…"
+        ></textarea>
+        <input
+          id="pitch-contact"
+          type="text"
+          class="ideas-input"
+          maxlength="80"
+          autocomplete="off"
+          placeholder="Your Name or WhatsApp (optional)"
+          aria-label="Your Name or WhatsApp (optional)"
+        />
+        <div class="ideas-pitch-actions">
+          <span id="pitch-char" class="ideas-char">0/500</span>
+          <button type="submit" id="pitch-send" class="ideas-send">Send Idea Privately →</button>
+        </div>
+        <p id="pitch-err" class="ideas-err" hidden>Please write your idea first.</p>
+      </form>
+
+      <div id="pitch-sent" class="ideas-pitch-sent" hidden>
+        <span>✓ Idea sent privately — thank you for helping KolhanHub grow!</span>
+        <button type="button" id="pitch-again" class="ideas-link">Send another idea</button>
+      </div>
+    </section>
+
+    <p class="ideas-foot">
+      Votes are anonymous (a random ID on your device stops double counting — no login, no tracking of your name).
+      Read our <a href={`${baseUrl}/privacy/`}>Privacy Policy</a> or go back to <a href={`${baseUrl}/`}>KolhanHub Home</a>.
+    </p>
+  </div>
+</Layout>
+
+<style>
+  .ideas-page {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .ideas-page [hidden] {
+    display: none !important;
+  }
+
+  .ideas-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .ideas-pill {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    font-size: 0.66rem;
+    font-weight: 800;
+    color: var(--text-accent-amber);
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    border-radius: 20px;
+    padding: 0.18rem 0.65rem;
+  }
+  .ideas-h1 {
+    font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+    font-family: var(--font-display);
+    font-weight: 850;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin: 0;
+  }
+  .ideas-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .ideas-sub strong {
+    color: var(--text-primary);
+  }
+  .ideas-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+  }
+  .ideas-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+
+  .ideas-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .ideas-pitch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.95rem 0.9rem;
+    border-radius: 14px;
+    border: 1.5px dashed rgba(168, 85, 247, 0.45);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(99, 102, 241, 0.03) 100%);
+  }
+  .ideas-pitch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .ideas-pitch-title {
+    font-size: 0.95rem;
+    font-weight: 850;
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    margin: 0;
+    min-width: 0;
+  }
+  .ideas-pitch-badge {
+    font-size: 0.6rem;
+    font-weight: 800;
+    color: var(--text-accent-indigo);
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .ideas-pitch-sub {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin: 0;
+  }
+  .ideas-pitch-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .ideas-input {
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .ideas-input:focus {
+    border-color: var(--accent-primary);
+  }
+  .ideas-textarea {
+    resize: vertical;
+    min-height: 84px;
+  }
+  .ideas-pitch-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .ideas-char {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ideas-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.95rem;
+    border-radius: 20px;
+    background: #8b5cf6;
+    border: 1px solid #8b5cf6;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ideas-send:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .ideas-err {
+    margin: 0;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-accent-red);
+  }
+  .ideas-pitch-sent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--text-accent-green);
+  }
+  .ideas-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-accent-indigo);
+    cursor: pointer;
+  }
+  .ideas-foot {
+    font-size: 0.68rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+    text-align: center;
+    margin: 0;
+    padding: 0 0.25rem;
+  }
+  .ideas-foot a {
+    color: var(--text-accent-indigo);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ideas-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Light theme polish */
+  :global(html[data-theme="light"]) .ideas-pitch {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.06) 0%, #ffffff 100%);
+  }
+  :global(html[data-theme="light"]) .ideas-pill {
+    background: rgba(245, 158, 11, 0.1);
+  }
+  :global(html[data-theme="light"]) .ideas-send {
+    background: #7c3aed;
+    border-color: #7c3aed;
+  }
+
+  @media (min-width: 900px) {
+    .ideas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var form = document.getElementById('pitch-form');
+    var ideaEl = document.getElementById('pitch-idea');
+    var contactEl = document.getElementById('pitch-contact');
+    var charEl = document.getElementById('pitch-char');
+    var sendBtn = document.getElementById('pitch-send');
+    var errEl = document.getElementById('pitch-err');
+    var sentEl = document.getElementById('pitch-sent');
+    var againBtn = document.getElementById('pitch-again');
+    if (!form || !ideaEl || !sendBtn) return;
+
+    function getVoterId() {
+      var id = '';
+      try { id = localStorage.getItem('kolhanhub_voter_id') || ''; } catch (e) {}
+      if (id.length >= 8) return id;
+      id = (window.crypto && typeof window.crypto.randomUUID === 'function')
+        ? window.crypto.randomUUID()
+        : 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      try { localStorage.setItem('kolhanhub_voter_id', id); } catch (e) {}
+      return id;
+    }
+
+    ideaEl.addEventListener('input', function () {
+      if (charEl) charEl.textContent = ideaEl.value.length + '/500';
+      if (errEl && ideaEl.value.trim()) errEl.hidden = true;
+    });
+
+    if (againBtn) {
+      againBtn.addEventListener('click', function () {
+        form.reset();
+        if (charEl) charEl.textContent = '0/500';
+        if (sentEl) sentEl.hidden = true;
+        form.hidden = false;
+        ideaEl.focus();
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var idea = ideaEl.value.trim().slice(0, 500);
+      var contact = contactEl ? contactEl.value.trim().slice(0, 80) : '';
+      if (!idea) {
+        if (errEl) errEl.hidden = false;
+        ideaEl.focus();
+        return;
+      }
+      var hook = typeof window._WEBHOOK === 'string' ? window._WEBHOOK : '';
+      if (!hook) return;
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = '⏳ Sending…';
+      fetch(hook, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'idea_pitch', idea: idea, contact: contact, voterToken: getVoterId() })
+      }).then(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send Idea Privately →';
+        form.hidden = true;
+        if (sentEl) sentEl.hidden = false;
+        if (typeof window.gtag === 'function') window.gtag('event', 'idea_pitch_submit');
+      }).catch(function () {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Retry — Send Idea Privately →';
+      });
+    });
+  })();
+</script>

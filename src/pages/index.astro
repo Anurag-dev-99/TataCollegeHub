@@ -2,7 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import pyqsData from '../../public/data/pyqs.json';
 import holidaysData from '../../public/data/holidays-2026.json';
+import holidays2027 from '../../public/data/holidays-2027.json';
 import notesData from '../../public/data/notes.json';
+import ideasData from '../../public/data/ideas.json';
+import IdeaVoteCard from '../components/IdeaVoteCard.astro';
 import {
   FileSpreadsheet,
   FileCode,
@@ -16,7 +19,7 @@ import {
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const homeHolidaysJson = JSON.stringify(
-  holidaysData.map((h: any) => ({
+  [...holidaysData, ...holidays2027].sort((a: any, b: any) => a.dates[0].localeCompare(b.dates[0])).map((h: any) => ({
     s: h.dates[0],
     e: h.dates[h.dates.length - 1],
     n: h.name.split(' (')[0],
@@ -45,6 +48,10 @@ const waContributeLink = `https://api.whatsapp.com/send?phone=${notesData.whatsa
 )}`;
 
 const sec3PyqUrl = `${baseUrl}/pyqs/sec/${encodeURIComponent('mathematical & computational thinking and analysis')}/3/`;
+
+// Ideas Lab: featured idea for the homepage voting card (falls back to the first idea)
+const featuredIdea: any = ideasData.find((i: any) => i.featured) ?? ideasData[0];
+const totalIdeas = ideasData.length;
 
 // Preserved 49 completed student requests
 const completedRequests: Array<[string, string, string, string, string]> = [
@@ -169,7 +176,7 @@ const hubListSchema = JSON.stringify({
     { '@type': 'ListItem', position: 2, name: 'NEP FYUGP Syllabus', url: 'https://kolhanhub.in/syllabus/' },
     { '@type': 'ListItem', position: 3, name: 'Kolhan University Results', url: 'https://kolhanhub.in/results/' },
     { '@type': 'ListItem', position: 4, name: 'Study Notes Hub', url: 'https://kolhanhub.in/notes/' },
-    { '@type': 'ListItem', position: 5, name: 'Holiday List 2026', url: 'https://kolhanhub.in/holiday-list/' },
+    { '@type': 'ListItem', position: 5, name: 'Holiday List 2027', url: 'https://kolhanhub.in/holiday-list/' },
     { '@type': 'ListItem', position: 6, name: 'CGPA Calculator', url: 'https://kolhanhub.in/cgpa/' }
   ]
 }).replace(/</g, '\\u003c');
@@ -179,7 +186,7 @@ const hubListSchema = JSON.stringify({
   title="KolhanHub — Kolhan University PYQs, Syllabus & Result Hub"
   rawTitle={true}
   description="Free student hub for all 37 Kolhan University colleges (NEP FYUGP Sem 1–8): PYQ PDFs, official syllabus, results, holiday calendar, CGPA & study notes."
-  keywords="KolhanHub, Kolhan Hub, Kolhan University, Kolhan University Chaibasa, Kolhan University PYQ, Kolhan University syllabus, Kolhan University result 2026, Kolhan University holiday list 2026, NEP 2020 FYUGP Kolhan University, Tata College Chaibasa"
+  keywords="KolhanHub, Kolhan Hub, Kolhan University, Kolhan University Chaibasa, Kolhan University PYQ, Kolhan University syllabus, Kolhan University result 2026, Kolhan University holiday list 2027, NEP 2020 FYUGP Kolhan University, Tata College Chaibasa"
   activeTab="home"
 >
   <Fragment slot="head">
@@ -261,12 +268,13 @@ const hubListSchema = JSON.stringify({
 
     <!-- Utility Pills Row -->
     <div style="display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap;">
-      <a href={`${baseUrl}/holiday-list/`} class="home-util-pill">📅 Holiday List</a>
+      <a href={`${baseUrl}/holiday-list/`} class="home-util-pill">📅 Holiday List 2027</a>
       <a href={`${baseUrl}/cgpa/`} class="home-util-pill">🧮 CGPA Calc</a>
       <a href={`${baseUrl}/recheck/`} class="home-util-pill">🔁 Recheck Guide</a>
       <a href="https://www.kolhanuniversity.ac.in/event-and-news" target="_blank" rel="noopener noreferrer" class="home-util-pill">📰 KU News ↗</a>
       <a href={`${baseUrl}/exam-archive/`} class="home-util-pill">🗂 Exam Archive</a>
       <a href={`${baseUrl}/faq/`} class="home-util-pill">❓ FAQ</a>
+      <a href={`${baseUrl}/ideas/`} class="home-util-pill">💡 Vote Ideas</a>
     </div>
   </section>
 
@@ -375,10 +383,10 @@ const hubListSchema = JSON.stringify({
         setTheme("var(--text-accent-red)", "#ef4444", "rgba(239, 68, 68, 0.1)", "rgba(239, 68, 68, 0.35)", "rgba(239,68,68,0.65)");
         txt.textContent = "College is closed today · Sunday";
         meta.textContent = "Holiday List →";
-      } else if (today > "2026-12-31") {
+      } else if (today > "2027-12-31") {
         setTheme("var(--text-accent-indigo)", "#6366f1", "rgba(99, 102, 241, 0.1)", "rgba(99, 102, 241, 0.35)", "rgba(99,102,241,0.65)");
-        txt.textContent = "Kolhan University Holiday List 2027";
-        meta.textContent = "View Calendar →";
+        txt.textContent = "Kolhan University Holiday List";
+        meta.textContent = "View →";
       } else {
         setTheme("var(--text-accent-green)", "#10b981", "rgba(16, 185, 129, 0.09)", "rgba(16, 185, 129, 0.3)", "rgba(16,185,129,0.65)");
         txt.textContent = "College is open today";
@@ -804,6 +812,30 @@ const hubListSchema = JSON.stringify({
       </div>
     </div>
   </section>
+
+  <!-- FEATURED IDEA VOTING CARD (easy to relocate) -->
+  <!-- Self-contained: move this whole block anywhere. Live counts load lazily (IntersectionObserver) via IdeaVoteCard lazy={true}. -->
+  {featuredIdea && (
+    <section style="margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.55rem;" aria-labelledby="home-ideas-heading">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+        <h2 id="home-ideas-heading" style="font-size: 0.98rem; font-weight: 800; font-family: var(--font-display); color: var(--text-primary); margin: 0; min-width: 0;">
+          💡 Vote What We Build Next
+        </h2>
+        <span style="font-size: 0.6rem; font-weight: 800; color: var(--text-accent-amber); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 20px; padding: 2px 8px; white-space: nowrap;">
+          Ideas Lab · No login
+        </span>
+      </div>
+      <IdeaVoteCard idea={featuredIdea} headingTag="h3" lazy={true}>
+        <a
+          href={`${baseUrl}/ideas/`}
+          style="display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; width: 100%; padding: 0.5rem 0.8rem; border-radius: 10px; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); color: var(--text-accent-indigo); font-size: 0.74rem; font-weight: 800; text-decoration: none; text-align: center;"
+        >
+          See all {totalIdeas} ideas &amp; vote →
+        </a>
+      </IdeaVoteCard>
+    </section>
+  )}
+  <!-- END FEATURED IDEA VOTING CARD -->
 
   <!-- 11. UNIFIED COMMUNITY & STUDENT IMPACT SECTION -->
   <section style="margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.85rem;">

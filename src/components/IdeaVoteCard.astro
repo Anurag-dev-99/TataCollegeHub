@@ -1,0 +1,859 @@
+---
+/**
+ * IdeaVoteCard — KolhanHub Ideas Lab
+ * Public 👍/👎 vote (live counts via Apps Script ?action=ideavotes)
+ * + PRIVATE note drawer (POST type:'idea_vote' → "IdeaVotes" sheet, never shown on site).
+ *
+ * Used on /ideas/ (all ideas) and on the homepage (featured idea, lazy=true).
+ * The <script> below is bundled once by Astro, even if the card renders many times.
+ */
+interface Idea {
+  id: string;
+  emoji: string;
+  tag: string;
+  status: 'voting' | 'building' | 'launched' | string;
+  featured?: boolean;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  idea: Idea;
+  headingTag?: 'h2' | 'h3';
+  /** Homepage: only fetch live counts when the card scrolls near the viewport */
+  lazy?: boolean;
+}
+
+const { idea, headingTag = 'h2', lazy = false } = Astro.props;
+const Heading = headingTag;
+
+const STATUS_MAP: Record<string, { label: string; cls: string }> = {
+  voting: { label: '🔥 Voting Open', cls: 'is-voting' },
+  building: { label: '🛠️ Building Now', cls: 'is-building' },
+  launched: { label: '✅ Launched', cls: 'is-launched' }
+};
+const status = STATUS_MAP[idea.status] ?? STATUS_MAP.voting;
+const uid = `ivc-${idea.id}`;
+---
+
+<article
+  class:list={['ivc', idea.featured && 'is-featured']}
+  id={`idea-${idea.id}`}
+  data-idea-card
+  data-idea-id={idea.id}
+  data-idea-title={idea.title}
+  data-lazy={lazy ? '1' : '0'}
+>
+  <div class="ivc-top">
+    <span class="ivc-emoji" aria-hidden="true">{idea.emoji}</span>
+    <span class="ivc-tag">{idea.tag}</span>
+    <span class:list={['ivc-status', status.cls]}>{status.label}</span>
+  </div>
+
+  <Heading class="ivc-title">{idea.title}</Heading>
+  <p class="ivc-desc">{idea.description}</p>
+
+  <div class="ivc-votes" role="group" aria-label={`Vote on: ${idea.title}`}>
+    <button type="button" class="ivc-btn ivc-btn-up" data-vote="up" aria-pressed="false">
+      <span class="ivc-btn-label">👍 Yes, build it</span>
+      <span class="ivc-count" data-count="up">(–)</span>
+    </button>
+    <button type="button" class="ivc-btn ivc-btn-down" data-vote="down" aria-pressed="false">
+      <span class="ivc-btn-label">👎 Not needed</span>
+      <span class="ivc-count" data-count="down">(–)</span>
+    </button>
+  </div>
+
+  <div class="ivc-meter">
+    <div class="ivc-bar" data-bar-wrap hidden>
+      <span class="ivc-bar-fill" data-bar style="width: 0%;"></span>
+    </div>
+    <div class="ivc-meter-text" data-meter-text aria-live="polite">Loading live votes…</div>
+  </div>
+
+  <div class="ivc-foot">
+    <button
+      type="button"
+      class="ivc-note-toggle"
+      data-note-toggle
+      aria-expanded="false"
+      aria-controls={`${uid}-drawer`}
+    >
+      💬 Add private note
+    </button>
+  </div>
+
+  <div class="ivc-drawer" id={`${uid}-drawer`} data-drawer>
+    <div class="ivc-drawer-inner">
+      <form class="ivc-note-form" data-note-form novalidate>
+        <label class="ivc-note-label" for={`${uid}-note`}>
+          🔒 Private note — goes directly to our team sheet (never shown publicly)
+        </label>
+        <textarea
+          id={`${uid}-note`}
+          class="ivc-input ivc-textarea"
+          data-note-text
+          maxlength="400"
+          rows="3"
+          placeholder="Why do you want (or not want) this? Any suggestion?"
+        ></textarea>
+        <input
+          type="text"
+          class="ivc-input"
+          data-note-contact
+          maxlength="80"
+          autocomplete="off"
+          placeholder="Your Name or WhatsApp (optional)"
+          aria-label="Your Name or WhatsApp (optional)"
+        />
+        <div class="ivc-note-actions">
+          <span class="ivc-char" data-note-char>0/400</span>
+          <button type="submit" class="ivc-send" data-note-send>Send Private Note →</button>
+        </div>
+        <p class="ivc-note-err" data-note-err hidden>Please write a short note first.</p>
+      </form>
+
+      <div class="ivc-note-sent" data-note-sent hidden>
+        <span>✓ Note sent privately — thank you!</span>
+        <button type="button" class="ivc-link" data-note-edit>Edit note</button>
+      </div>
+    </div>
+  </div>
+
+  <slot />
+</article>
+
+<style>
+  .ivc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.9rem 0.9rem 0.8rem;
+    border-radius: 14px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+  }
+  .ivc.is-featured {
+    border-color: rgba(245, 158, 11, 0.42);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.07) 0%, var(--bg-secondary) 55%);
+  }
+  .ivc [hidden] {
+    display: none !important;
+  }
+
+  .ivc-top {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .ivc-emoji {
+    font-size: 1.15rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .ivc-tag,
+  .ivc-status {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.6rem;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+  .ivc-tag {
+    color: var(--text-accent-indigo);
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.26);
+  }
+  .ivc-status {
+    margin-left: auto;
+  }
+  .ivc-status.is-voting {
+    color: var(--text-accent-amber);
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+  }
+  .ivc-status.is-building {
+    color: var(--text-accent-indigo);
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.32);
+  }
+  .ivc-status.is-launched {
+    color: var(--text-accent-green);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+
+  .ivc-title {
+    font-size: 0.93rem;
+    font-weight: 850;
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .ivc-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ivc-votes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.15rem;
+  }
+  .ivc-btn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0.45rem 0.35rem;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1.5px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .ivc-btn:active {
+    transform: scale(0.97);
+  }
+  .ivc-btn-label {
+    white-space: nowrap;
+  }
+  .ivc-count {
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .ivc-btn-up:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+  .ivc-btn-down:hover {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  .ivc-btn-up.is-active {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.65);
+    color: var(--text-accent-green);
+  }
+  .ivc-btn-down.is-active {
+    background: rgba(239, 68, 68, 0.13);
+    border-color: rgba(239, 68, 68, 0.6);
+    color: var(--text-accent-red);
+  }
+  .ivc-btn.is-pop {
+    animation: ivcPop 0.32s ease;
+  }
+  @keyframes ivcPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  .ivc-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    min-width: 0;
+  }
+  .ivc-bar {
+    position: relative;
+    width: 100%;
+    height: 5px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: rgba(239, 68, 68, 0.6);
+  }
+  .ivc-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: #10b981;
+    border-radius: 99px;
+    transition: width 0.35s ease;
+  }
+  .ivc-meter-text {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ivc-meter-text.is-positive {
+    color: var(--text-accent-green);
+  }
+
+  .ivc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .ivc-note-toggle,
+  .ivc-link {
+    background: none;
+    border: none;
+    padding: 0.15rem 0;
+    font-family: inherit;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-accent-indigo);
+    cursor: pointer;
+    text-align: left;
+  }
+  .ivc-note-toggle.is-sent {
+    color: var(--text-accent-green);
+  }
+
+  .ivc-drawer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s;
+  }
+  .ivc-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0s;
+  }
+  .ivc-drawer-inner {
+    padding: 0.65rem 0.7rem;
+    border-radius: 10px;
+    background: var(--surface-subtle);
+    border: 1px dashed rgba(99, 102, 241, 0.35);
+  }
+  .ivc-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .ivc-note-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+  .ivc-input {
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .ivc-input:focus {
+    border-color: var(--accent-primary);
+  }
+  .ivc-textarea {
+    resize: vertical;
+    min-height: 64px;
+  }
+  .ivc-note-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .ivc-char {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    font-variant-numeric: tabular-nums;
+  }
+  .ivc-send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.85rem;
+    border-radius: 20px;
+    background: var(--accent-primary);
+    border: 1px solid var(--accent-primary);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ivc-send:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .ivc-note-err {
+    margin: 0;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--text-accent-red);
+  }
+  .ivc-note-sent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--text-accent-green);
+  }
+
+  /* Light theme polish */
+  :global(html[data-theme="light"]) .ivc {
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  :global(html[data-theme="light"]) .ivc.is-featured {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, #ffffff 60%);
+  }
+  :global(html[data-theme="light"]) .ivc-btn {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+  }
+  :global(html[data-theme="light"]) .ivc-btn-up.is-active {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: #10b981;
+  }
+  :global(html[data-theme="light"]) .ivc-btn-down.is-active {
+    background: rgba(239, 68, 68, 0.09);
+    border-color: #ef4444;
+  }
+  :global(html[data-theme="light"]) .ivc-bar {
+    background: rgba(239, 68, 68, 0.45);
+  }
+  :global(html[data-theme="light"]) .ivc-drawer-inner {
+    background: #f8fafc;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ivc-drawer,
+    .ivc-drawer.is-open,
+    .ivc-bar-fill,
+    .ivc-btn {
+      transition: none;
+    }
+    .ivc-btn.is-pop {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var VOTES_KEY = 'kolhanhub_idea_votes';
+    var VOTER_KEY = 'kolhanhub_voter_id';
+    var COUNTS_KEY = 'kolhanhub_idea_counts_v1';
+    // Server snapshot must be newer than (vote sent time + margin) to be trusted as "includes my vote"
+    var CONFIRM_MARGIN_MS = 2500;
+    var VOTE_DEBOUNCE_MS = 700;
+
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-idea-card]'));
+    if (!cards.length) return;
+
+    function readJSON(key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function writeJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+    }
+
+    function getVoterId() {
+      var id = '';
+      try { id = localStorage.getItem(VOTER_KEY) || ''; } catch (e) {}
+      if (id.length >= 8) return id;
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        id = window.crypto.randomUUID();
+      } else if (window.crypto && window.crypto.getRandomValues) {
+        var arr = new Uint8Array(16);
+        window.crypto.getRandomValues(arr);
+        id = Array.prototype.map.call(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+      } else {
+        id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+      }
+      try { localStorage.setItem(VOTER_KEY, id); } catch (e) {}
+      return id;
+    }
+
+    // store[ideaId] = { v: 'up'|'down'|'', base: vote the server last knew, at: send time (pending), note: bool, nt, ct }
+    var store = readJSON(VOTES_KEY, {}) || {};
+    var server = readJSON(COUNTS_KEY, null); // { votes: {id:{up,down}}, t: ms }
+    if (!server || typeof server !== 'object' || !server.votes) server = null;
+    var loadFailed = false;
+    var fetchStarted = false;
+    var voteTimers = {};
+
+    function saveStore() { writeJSON(VOTES_KEY, store); }
+
+    function getWebhook() {
+      return typeof window._WEBHOOK === 'string' ? window._WEBHOOK : '';
+    }
+
+    function post(payload, keepalive) {
+      var hook = getWebhook();
+      if (!hook) return Promise.reject(new Error('no webhook'));
+      // text/plain + no-cors = no CORS preflight against Apps Script
+      return fetch(hook, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: !!keepalive,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function computeCounts(id) {
+      var s = (server && server.votes && server.votes[id]) || { up: 0, down: 0 };
+      var up = Number(s.up) || 0;
+      var down = Number(s.down) || 0;
+      var r = store[id];
+      if (r && r.v && r.at) {
+        var confirmed = server && server.t && server.t >= r.at + CONFIRM_MARGIN_MS;
+        if (!confirmed && r.v !== (r.base || '')) {
+          if (r.v === 'up') up += 1; else down += 1;
+          if (r.base === 'up') up = Math.max(0, up - 1);
+          else if (r.base === 'down') down = Math.max(0, down - 1);
+        }
+      }
+      return { up: up, down: down, known: !!server || !!(r && r.v) };
+    }
+
+    function renderCard(card) {
+      var id = card.getAttribute('data-idea-id');
+      var r = store[id] || {};
+      var c = computeCounts(id);
+      var upBtn = card.querySelector('[data-vote="up"]');
+      var downBtn = card.querySelector('[data-vote="down"]');
+      var upCount = card.querySelector('[data-count="up"]');
+      var downCount = card.querySelector('[data-count="down"]');
+      var barWrap = card.querySelector('[data-bar-wrap]');
+      var bar = card.querySelector('[data-bar]');
+      var meterText = card.querySelector('[data-meter-text]');
+      var toggle = card.querySelector('[data-note-toggle]');
+      var drawer = card.querySelector('[data-drawer]');
+
+      if (upBtn) {
+        upBtn.classList.toggle('is-active', r.v === 'up');
+        upBtn.setAttribute('aria-pressed', r.v === 'up' ? 'true' : 'false');
+      }
+      if (downBtn) {
+        downBtn.classList.toggle('is-active', r.v === 'down');
+        downBtn.setAttribute('aria-pressed', r.v === 'down' ? 'true' : 'false');
+      }
+      if (upCount) upCount.textContent = c.known ? '(' + c.up.toLocaleString('en-IN') + ')' : '(–)';
+      if (downCount) downCount.textContent = c.known ? '(' + c.down.toLocaleString('en-IN') + ')' : '(–)';
+
+      var total = c.up + c.down;
+      if (c.known && total > 0) {
+        var pct = Math.round((c.up / total) * 100);
+        if (barWrap) barWrap.hidden = false;
+        if (bar) bar.style.width = pct + '%';
+        if (meterText) {
+          meterText.textContent = pct + '% want this · ' + total.toLocaleString('en-IN') + (total === 1 ? ' vote' : ' votes');
+          meterText.classList.toggle('is-positive', pct >= 50);
+        }
+      } else {
+        if (barWrap) barWrap.hidden = true;
+        if (meterText) {
+          meterText.classList.remove('is-positive');
+          meterText.textContent = c.known
+            ? 'No votes yet — be the first to vote!'
+            : (loadFailed ? 'Live votes unavailable right now — your vote still counts.' : 'Loading live votes…');
+        }
+      }
+
+      if (toggle) {
+        var isOpen = drawer && drawer.classList.contains('is-open');
+        toggle.classList.toggle('is-sent', !!r.note && !isOpen);
+        toggle.textContent = isOpen ? '▴ Hide note box' : (r.note ? '✓ Private note sent · View' : '💬 Add private note');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+    }
+
+    function renderAll() { cards.forEach(renderCard); }
+    function renderId(id) {
+      cards.forEach(function (c) { if (c.getAttribute('data-idea-id') === id) renderCard(c); });
+    }
+
+    // ── Drawer (smooth slide using max-height) ──────────────────────────────
+    function openDrawer(card) {
+      var drawer = card.querySelector('[data-drawer]');
+      if (!drawer || drawer.classList.contains('is-open')) return;
+      syncNoteView(card);
+      drawer.classList.add('is-open');
+      drawer.style.maxHeight = drawer.scrollHeight + 'px';
+      var onEnd = function (e) {
+        if (e.propertyName !== 'max-height') return;
+        drawer.removeEventListener('transitionend', onEnd);
+        if (drawer.classList.contains('is-open')) drawer.style.maxHeight = 'none';
+      };
+      drawer.addEventListener('transitionend', onEnd);
+      renderCard(card);
+    }
+    function closeDrawer(card) {
+      var drawer = card.querySelector('[data-drawer]');
+      if (!drawer || !drawer.classList.contains('is-open')) return;
+      drawer.style.maxHeight = drawer.scrollHeight + 'px';
+      void drawer.offsetHeight; // force reflow so the collapse animates
+      drawer.classList.remove('is-open');
+      drawer.style.maxHeight = '0px';
+      renderCard(card);
+    }
+    function refreshDrawerHeight(card) {
+      var drawer = card.querySelector('[data-drawer]');
+      if (drawer && drawer.classList.contains('is-open') && drawer.style.maxHeight !== 'none') {
+        drawer.style.maxHeight = drawer.scrollHeight + 'px';
+      }
+    }
+
+    function syncNoteView(card, forceForm) {
+      var id = card.getAttribute('data-idea-id');
+      var r = store[id] || {};
+      var form = card.querySelector('[data-note-form]');
+      var sent = card.querySelector('[data-note-sent]');
+      var showSent = !!r.note && !forceForm;
+      if (form) form.hidden = showSent;
+      if (sent) sent.hidden = !showSent;
+    }
+
+    // ── Voting ──────────────────────────────────────────────────────────────
+    function sendVote(id, title, keepalive) {
+      var r = store[id];
+      if (!r || !r.v) return;
+      r.at = Date.now();
+      saveStore();
+      post({
+        type: 'idea_vote',
+        ideaId: id,
+        ideaTitle: title,
+        vote: r.v,
+        voterToken: getVoterId()
+      }, keepalive).catch(function () {});
+    }
+
+    function onVote(card, vote, btn) {
+      var id = card.getAttribute('data-idea-id');
+      var title = card.getAttribute('data-idea-title') || '';
+      var r = store[id] || {};
+
+      if (btn) {
+        btn.classList.remove('is-pop');
+        void btn.offsetWidth;
+        btn.classList.add('is-pop');
+      }
+
+      if (r.v !== vote) {
+        if (!r.at) r.base = r.v || ''; // no pending change → server knows the current vote
+        r.v = vote;
+        r.at = Date.now();
+        store[id] = r;
+        saveStore();
+        renderId(id);
+
+        if (voteTimers[id]) clearTimeout(voteTimers[id]);
+        voteTimers[id] = setTimeout(function () {
+          delete voteTimers[id];
+          sendVote(id, title, false);
+        }, VOTE_DEBOUNCE_MS);
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'idea_vote', { idea_id: id, vote: vote });
+        }
+      }
+
+      if (!r.note) openDrawer(card);
+    }
+
+    // Flush debounced votes if the user leaves quickly
+    function flushPending() {
+      Object.keys(voteTimers).forEach(function (id) {
+        clearTimeout(voteTimers[id]);
+        delete voteTimers[id];
+        var card = cards.find(function (c) { return c.getAttribute('data-idea-id') === id; });
+        sendVote(id, card ? card.getAttribute('data-idea-title') || '' : '', true);
+      });
+    }
+    window.addEventListener('pagehide', flushPending);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') flushPending();
+    });
+
+    // ── Private note ────────────────────────────────────────────────────────
+    function bindCard(card) {
+      var id = card.getAttribute('data-idea-id');
+      var title = card.getAttribute('data-idea-title') || '';
+
+      card.querySelectorAll('[data-vote]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          onVote(card, btn.getAttribute('data-vote'), btn);
+        });
+      });
+
+      var toggle = card.querySelector('[data-note-toggle]');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var drawer = card.querySelector('[data-drawer]');
+          if (drawer && drawer.classList.contains('is-open')) closeDrawer(card);
+          else openDrawer(card);
+        });
+      }
+
+      var form = card.querySelector('[data-note-form]');
+      var textEl = card.querySelector('[data-note-text]');
+      var contactEl = card.querySelector('[data-note-contact]');
+      var charEl = card.querySelector('[data-note-char]');
+      var sendBtn = card.querySelector('[data-note-send]');
+      var errEl = card.querySelector('[data-note-err]');
+      var editBtn = card.querySelector('[data-note-edit]');
+
+      if (textEl && charEl) {
+        textEl.addEventListener('input', function () {
+          charEl.textContent = textEl.value.length + '/400';
+          if (errEl && textEl.value.trim()) errEl.hidden = true;
+        });
+      }
+
+      if (editBtn) {
+        editBtn.addEventListener('click', function () {
+          var r = store[id] || {};
+          if (textEl) {
+            textEl.value = r.nt || '';
+            if (charEl) charEl.textContent = textEl.value.length + '/400';
+          }
+          if (contactEl) contactEl.value = r.ct || '';
+          if (sendBtn) sendBtn.textContent = 'Update Private Note →';
+          syncNoteView(card, true);
+          refreshDrawerHeight(card);
+          if (textEl) textEl.focus();
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var note = textEl ? textEl.value.trim().slice(0, 400) : '';
+          var contact = contactEl ? contactEl.value.trim().slice(0, 80) : '';
+          if (!note) {
+            if (errEl) errEl.hidden = false;
+            refreshDrawerHeight(card);
+            if (textEl) textEl.focus();
+            return;
+          }
+          var r = store[id] || {};
+          // Include the current vote so the sheet row stays consistent
+          if (voteTimers[id]) { clearTimeout(voteTimers[id]); delete voteTimers[id]; }
+          if (r.v) r.at = Date.now();
+
+          if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '⏳ Sending…'; }
+          post({
+            type: 'idea_vote',
+            ideaId: id,
+            ideaTitle: title,
+            vote: r.v || '',
+            note: note,
+            contact: contact,
+            voterToken: getVoterId()
+          }, false).then(function () {
+            r.note = true;
+            r.nt = note;
+            r.ct = contact;
+            store[id] = r;
+            saveStore();
+            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send Private Note →'; }
+            syncNoteView(card);
+            refreshDrawerHeight(card);
+            renderCard(card);
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'idea_note_submit', { idea_id: id });
+            }
+          }).catch(function () {
+            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Retry — Send Private Note →'; }
+          });
+        });
+      }
+    }
+
+    // ── Live counts (public, no notes) ──────────────────────────────────────
+    function fetchCounts() {
+      if (fetchStarted) return;
+      var hook = getWebhook();
+      if (!hook) { loadFailed = true; renderAll(); return; }
+      fetchStarted = true;
+      fetch(hook + (hook.indexOf('?') === -1 ? '?' : '&') + 'action=ideavotes')
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (!data || data.status !== 'ok' || !data.votes) throw new Error('bad payload');
+          var t = Date.parse(data.updatedAt) || Date.now();
+          server = { votes: data.votes, t: t };
+          writeJSON(COUNTS_KEY, server);
+          // Mark pending votes as confirmed if the snapshot is newer than the send time
+          Object.keys(store).forEach(function (id) {
+            var r = store[id];
+            if (r && r.at && t >= r.at + CONFIRM_MARGIN_MS) {
+              r.base = r.v || '';
+              r.at = 0;
+            }
+          });
+          saveStore();
+          renderAll();
+        })
+        .catch(function () {
+          loadFailed = true;
+          renderAll();
+        });
+    }
+
+    cards.forEach(function (card) {
+      bindCard(card);
+      syncNoteView(card);
+    });
+    renderAll();
+
+    var allLazy = cards.every(function (c) { return c.getAttribute('data-lazy') === '1'; });
+    if (!allLazy || !('IntersectionObserver' in window)) {
+      fetchCounts();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          io.disconnect();
+          fetchCounts();
+        }
+      }, { rootMargin: '400px 0px' });
+      cards.forEach(function (c) { io.observe(c); });
+    }
+  })();
+</script>
