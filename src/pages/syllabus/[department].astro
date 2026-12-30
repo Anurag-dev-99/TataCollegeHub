@@ -15,6 +15,7 @@ export async function getStaticPaths() {
   // Filter and only build departments that have active files
   const activeDepartments = [
     'Mathematics', 'Physics', 'Mathematics Minor', 'Physics Minor', 'Chemistry Minor',
+    'Life Science', 'Life Science Minor',
     'Botany', 'English', 'Geography', 'Geography Minor',
     'Chemistry', 'Commerce', 'History', 'History Minor', 'Political Science',
     'Zoology', 'Economics', 'Psychology',
@@ -41,11 +42,19 @@ const getSlug = (dept: string) => dept.toLowerCase().replace(/\s+/g, '-');
 
 // Get all syllabuses for this department
 const syllabuses = syllabusData.filter(s => s.department.toLowerCase().replace(/\s+/g, '-') === department);
-const getSylBatch = (s: any): '2022-24' | '2025+' => (s.batch === '2025+' ? '2025+' : '2022-24');
+type SylBatch = '2022-24' | '2025+' | '2026+';
+const getSylBatch = (s: any): SylBatch =>
+  s.batch === '2026+' ? '2026+' : s.batch === '2025+' ? '2025+' : '2022-24';
 const has2022Batch = syllabuses.some(s => getSylBatch(s) === '2022-24');
 const has2025Batch = syllabuses.some(s => getSylBatch(s) === '2025+');
-const hasBothBatches = has2022Batch && has2025Batch;
-const defaultActiveBatch: '2022-24' | '2025+' = has2022Batch ? '2022-24' : '2025+';
+const has2026Batch = syllabuses.some(s => getSylBatch(s) === '2026+');
+const availableBatches: SylBatch[] = [
+  ...(has2022Batch ? (['2022-24'] as const) : []),
+  ...(has2025Batch ? (['2025+'] as const) : []),
+  ...(has2026Batch ? (['2026+'] as const) : []),
+];
+const hasBothBatches = availableBatches.length > 1;
+const defaultActiveBatch: SylBatch = availableBatches[0] || '2022-24';
 
 const isMathsMajor = department === 'mathematics';
 const isEnglish = department === 'english';
@@ -72,7 +81,9 @@ const SUBJECT_ALIASES: Record<string, string> = {
   'mass communication': 'mass communication and video production'
 };
 const normalizedSubj = SUBJECT_ALIASES[baseSubject.toLowerCase()] || baseSubject.toLowerCase();
-const isPracticalSubject = markingSchemes.subjects.alwaysPractical.some(s => s.toLowerCase() === normalizedSubj);
+const isPracticalSubject =
+  markingSchemes.subjects.alwaysPractical.some(s => s.toLowerCase() === normalizedSubj) ||
+  normalizedSubj === 'life science';
 const isMixedVocational = markingSchemes.subjects.mixedVocationalSubjects.some(s => s.toLowerCase() === normalizedSubj);
 const markingSummary = isPracticalSubject
   ? 'Practical Paper · 100 Marks (60 Theory + 15 Internal + 25 Practical) · Pass: 40'
@@ -107,8 +118,19 @@ const deptNotes = notesData.products.filter(
   n => n.available && n.match.category === primaryCat && n.match.subject === baseSubject.toLowerCase()
 );
 
+// Display name helper for AC-only departments (e.g. Chemistry Minor / Life Science Minor)
+const isAcOnlyMinor = isMinorDept && !has2022Batch && (has2025Batch || has2026Batch);
+const displayDeptHeading = isAcOnlyMinor ? `${baseSubject} AC (Minor)` : departmentName;
+const siblingDisplayLabel = siblingDeptName.toLowerCase().includes('minor') && !syllabusData.some(s => s.department === siblingDeptName && getSylBatch(s) === '2022-24')
+  ? `${departmentName} AC / Minor`
+  : siblingDeptName;
+
 // SEO metadata (strictly <= 60 chars title, <= 158 chars description)
-const rawCandidateTitle = `Kolhan University ${departmentName} Syllabus PDF (Sem 1–8)`;
+const rawCandidateTitle = isAcOnlyMinor
+  ? `Kolhan University ${baseSubject} AC / Minor Syllabus PDF`
+  : has2026Batch && !has2022Batch
+    ? `Kolhan University ${departmentName} Syllabus PDF (2026+ NEP)`
+    : `Kolhan University ${departmentName} Syllabus PDF (Sem 1–8)`;
 const pageTitle = isMathsMajor
   ? 'Kolhan University B.Sc Mathematics Syllabus PDF (Sem 1–8)'
   : isEnglish
@@ -137,12 +159,14 @@ const faqItems = [
     a: `${markingSummary}. Students must score at least 40% in each applicable component (Theory, Internal, and Practical) to pass.`
   },
   {
-    q: `Is this ${departmentName} syllabus the same for 2022–2024 and 2025–2026 batches?`,
+    q: `Is this ${departmentName} syllabus the same for 2022–2024, 2025, and 2026+ batches?`,
     a: hasBothBatches
-      ? `No — Kolhan University revised the NEP FYUGP structure from the 2025 admission batch onwards${isMinorDept ? ' (renaming Minor to Associated Core / AC with paired AC-1/2 and AC-3/4 syllabi)' : ' (new MJ-1 to MJ-20 semester distribution)'}. Use the Batch Switcher at the top of this page to switch between 2022–24 Batch and 2025+ Batch official PDFs.`
-      : !has2022Batch && has2025Batch
-        ? `This page currently provides the official 2025+ Batch Associated Core (AC-1 / AC-2) syllabus PDF for ${baseSubject}. Under 2025+ rules, Sem 1 (AC-1) and Sem 2 (AC-2) use the same syllabus PDF, and students must choose a different AC subject in Sem 2.`
-        : `These PDFs follow Kolhan University's 2022–2024 NEP 2020 FYUGP syllabus${isMinorDept ? ' (renamed Associated Core / AC from 2025 onwards)' : ''}. If you are in the 2025 or 2026 batch, please verify with your subject teacher whether your department revised Sem 1–2 units.`
+      ? `No — Kolhan University revised the NEP FYUGP structure across newer admission batches${isMinorDept ? ' (renaming Minor to Associated Core / AC)' : ''}. Use the Batch Switcher at the top of this page to pick your exact admission batch PDFs.`
+      : !has2022Batch && has2026Batch
+        ? `This page provides the official 2026+ Batch (2026 onwards) NEP FYUGP syllabus PDFs for ${isMinorDept ? `${baseSubject} Associated Core (AC-1 & AC-2)` : `${departmentName} Major (MJ-1 & MJ-2)`}.`
+        : !has2022Batch && has2025Batch
+          ? `This page currently provides the official 2025 Batch Associated Core (AC-1 / AC-2) syllabus PDF for ${baseSubject}. Under 2025 rules, Sem 1 (AC-1) and Sem 2 (AC-2) use the same syllabus PDF, and students must choose a different AC subject in Sem 2.`
+          : `These PDFs follow Kolhan University's 2022–2024 NEP 2020 FYUGP syllabus${isMinorDept ? ' (renamed Associated Core / AC from 2025 onwards)' : ''}. If you are in the 2025 or 2026 batch, please verify with your subject teacher whether your department revised Sem 1–2 units.`
   }
 ];
 
@@ -186,7 +210,7 @@ const faqSchema = JSON.stringify({
   <!-- Main Department Title -->
   <div style="margin-bottom: 1.35rem; display: flex; flex-direction: column; gap: 0.4rem;">
     <h1 style="font-size: clamp(1.38rem, 5vw, 1.95rem); font-family: var(--font-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; margin: 0;">
-      Kolhan University {departmentName} Syllabus
+      Kolhan University {displayDeptHeading} Syllabus
     </h1>
     <p style="color: var(--text-secondary); max-width: 680px; font-size: 0.9rem; line-height: 1.5; margin: 0;">
       {isMathsMajor
@@ -203,7 +227,7 @@ const faqSchema = JSON.stringify({
     <div style="display: flex; flex-direction: column; gap: 1.35rem;">
 
       {/* ══════════════════════════════════════════════════════════════════
-          UNIVERSAL BATCH SELECTOR (Shown whenever both 2022–24 & 2025+ exist)
+          UNIVERSAL BATCH SELECTOR (Shown whenever >1 batch exists)
       ══════════════════════════════════════════════════════════════════ */}
       {hasBothBatches && (
         <div style="background: linear-gradient(135deg, rgba(129,140,248,0.08) 0%, rgba(16,185,129,0.04) 100%); border: 1px solid rgba(129,140,248,0.28); border-radius: var(--radius-sm); padding: 0.95rem 1.05rem; display: flex; flex-direction: column; gap: 0.65rem;">
@@ -212,18 +236,28 @@ const faqSchema = JSON.stringify({
               <span style="font-size: 0.95rem;">🎓</span>
               <span style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em;">Select Your Admission Batch</span>
             </div>
-            <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-accent-green); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); border-radius: 20px; padding: 2px 9px;">Updated for 2025+ NEP</span>
+            <span style="font-size: 0.65rem; font-weight: 700; color: var(--text-accent-green); background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28); border-radius: 20px; padding: 2px 9px;">Updated for Revised NEP</span>
           </div>
 
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button type="button" class="dept-batch-btn active" data-batch="2022-24" style="flex: 1; min-width: min(100%, 210px); padding: 0.65rem 0.85rem; border-radius: var(--radius-xs); border: 1px solid #818cf8; background: rgba(129,140,248,0.16); color: var(--text-primary); font-weight: 800; font-size: 0.81rem; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
-              <span>✅ 2022–2024 Batch</span>
-              <span style="font-size: 0.63rem; background: #818cf8; color: #0b0b12; padding: 2px 7px; border-radius: 12px; font-weight: 800; white-space: nowrap;">{isMinorDept ? 'Minor (Sem 1–8)' : 'Sem 1–8'}</span>
-            </button>
-            <button type="button" class="dept-batch-btn" data-batch="2025+" style="flex: 1; min-width: min(100%, 210px); padding: 0.65rem 0.85rem; border-radius: var(--radius-xs); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-secondary); font-weight: 700; font-size: 0.81rem; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;">
-              <span>🆕 2025 &amp; 2026+ Batch</span>
-              <span style="font-size: 0.63rem; background: rgba(16,185,129,0.15); color: var(--text-accent-green); border: 1px solid rgba(16,185,129,0.3); padding: 2px 7px; border-radius: 12px; font-weight: 800; white-space: nowrap;">{isMinorDept ? 'AC Pattern ✨' : 'Revised NEP ✨'}</span>
-            </button>
+            {has2022Batch && (
+              <button type="button" class={`dept-batch-btn ${defaultActiveBatch === '2022-24' ? 'active' : ''}`} data-batch="2022-24" style={`flex: 1; min-width: min(100%, 200px); padding: 0.65rem 0.85rem; border-radius: var(--radius-xs); border: 1px solid ${defaultActiveBatch === '2022-24' ? '#818cf8' : 'var(--border-color)'}; background: ${defaultActiveBatch === '2022-24' ? 'rgba(129,140,248,0.16)' : 'var(--bg-secondary)'}; color: ${defaultActiveBatch === '2022-24' ? 'var(--text-primary)' : 'var(--text-secondary)'}; font-weight: ${defaultActiveBatch === '2022-24' ? '800' : '700'}; font-size: 0.81rem; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;`}>
+                <span>✅ 2022–2024 Batch</span>
+                <span style="font-size: 0.63rem; background: #818cf8; color: #0b0b12; padding: 2px 7px; border-radius: 12px; font-weight: 800; white-space: nowrap;">{isMinorDept ? 'Minor (Sem 1–8)' : 'Sem 1–8'}</span>
+              </button>
+            )}
+            {has2025Batch && (
+              <button type="button" class={`dept-batch-btn ${defaultActiveBatch === '2025+' ? 'active' : ''}`} data-batch="2025+" style={`flex: 1; min-width: min(100%, 200px); padding: 0.65rem 0.85rem; border-radius: var(--radius-xs); border: 1px solid ${defaultActiveBatch === '2025+' ? '#818cf8' : 'var(--border-color)'}; background: ${defaultActiveBatch === '2025+' ? 'rgba(129,140,248,0.16)' : 'var(--bg-secondary)'}; color: ${defaultActiveBatch === '2025+' ? 'var(--text-primary)' : 'var(--text-secondary)'}; font-weight: ${defaultActiveBatch === '2025+' ? '800' : '700'}; font-size: 0.81rem; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;`}>
+                <span>🆕 2025 Batch</span>
+                <span style="font-size: 0.63rem; background: rgba(16,185,129,0.15); color: var(--text-accent-green); border: 1px solid rgba(16,185,129,0.3); padding: 2px 7px; border-radius: 12px; font-weight: 800; white-space: nowrap;">{isMinorDept ? 'AC Pattern ✨' : 'Revised NEP ✨'}</span>
+              </button>
+            )}
+            {has2026Batch && (
+              <button type="button" class={`dept-batch-btn ${defaultActiveBatch === '2026+' ? 'active' : ''}`} data-batch="2026+" style={`flex: 1; min-width: min(100%, 200px); padding: 0.65rem 0.85rem; border-radius: var(--radius-xs); border: 1px solid ${defaultActiveBatch === '2026+' ? '#818cf8' : 'var(--border-color)'}; background: ${defaultActiveBatch === '2026+' ? 'rgba(129,140,248,0.16)' : 'var(--bg-secondary)'}; color: ${defaultActiveBatch === '2026+' ? 'var(--text-primary)' : 'var(--text-secondary)'}; font-weight: ${defaultActiveBatch === '2026+' ? '800' : '700'}; font-size: 0.81rem; cursor: pointer; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;`}>
+                <span>✨ 2026+ Batch</span>
+                <span style="font-size: 0.63rem; background: rgba(16,185,129,0.15); color: var(--text-accent-green); border: 1px solid rgba(16,185,129,0.3); padding: 2px 7px; border-radius: 12px; font-weight: 800; white-space: nowrap;">2026 Onwards</span>
+              </button>
+            )}
           </div>
 
           {isMathsMajor && (
@@ -257,15 +291,15 @@ const faqSchema = JSON.stringify({
             <div class="card" style="background-color: var(--bg-secondary);">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
                 <h2 style="font-size: 1.12rem; font-weight: 700; margin: 0; font-family: var(--font-display);">{syl.title}</h2>
-                <span style={`font-size: 0.65rem; font-weight: 800; padding: 2px 9px; border-radius: 20px; ${sylBatch === '2025+' ? 'background: rgba(16,185,129,0.13); color: var(--text-accent-green); border: 1px solid rgba(16,185,129,0.3);' : 'background: rgba(99,102,241,0.12); color: var(--text-accent-indigo); border: 1px solid rgba(99,102,241,0.28);'}`}>
-                  {sylBatch === '2025+' ? '2025 & 2026+ Batch' : '2022–2024 Batch'}
+                <span style={`font-size: 0.65rem; font-weight: 800; padding: 2px 9px; border-radius: 20px; ${sylBatch !== '2022-24' ? 'background: rgba(16,185,129,0.13); color: var(--text-accent-green); border: 1px solid rgba(16,185,129,0.3);' : 'background: rgba(99,102,241,0.12); color: var(--text-accent-indigo); border: 1px solid rgba(99,102,241,0.28);'}`}>
+                  {sylBatch === '2026+' ? '2026+ Batch (2026 Onwards)' : sylBatch === '2025+' ? '2025 Batch (Revised NEP)' : '2022–2024 Batch'}
                 </span>
               </div>
               <p style="color: var(--text-secondary); font-size: 0.86rem; line-height: 1.55; margin: 0 0 0.85rem;">{syl.description}</p>
 
               <div style="display: flex; flex-wrap: wrap; gap: 0.65rem 0.9rem; font-size: 0.78rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); padding-top: 0.75rem;">
                 <div style="display: flex; align-items: center; gap: 0.25rem;">
-                  <Calendar size="14" style="color: var(--text-accent-indigo);" /> <span>Batch: {sylBatch === '2025+' ? '2025 & 2026+ (Revised NEP)' : '2022, 2023 & 2024'}</span>
+                  <Calendar size="14" style="color: var(--text-accent-indigo);" /> <span>Batch: {sylBatch === '2026+' ? '2026 Onwards (NEP FYUGP)' : sylBatch === '2025+' ? '2025 Batch (Revised NEP)' : '2022, 2023 & 2024'}</span>
                 </div>
                 <div>•</div>
                 <div>Semester Range: {syl.semester}</div>
@@ -278,10 +312,15 @@ const faqSchema = JSON.stringify({
                 📊 <strong style="color: var(--text-primary);">Exam Pattern:</strong> {markingSummary}
               </div>
 
-              {/* 2025+ Associated Core (AC) Selection Rule Notice */}
+              {/* 2025 / 2026+ Associated Core (AC) Selection Rule Notice */}
               {isMinorDept && sylBatch === '2025+' && (
                 <div style="margin-top: 0.7rem; font-size: 0.75rem; color: var(--text-secondary); background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.26); border-radius: var(--radius-xs); padding: 0.55rem 0.75rem; line-height: 1.5;">
-                  📌 <strong style="color: var(--text-accent-green);">2025+ AC Selection Rule:</strong> Sem 1 (<strong>AC-1</strong>) and Sem 2 (<strong>AC-2</strong>) share the <strong>exact same syllabus PDF</strong> (same paired rule for AC-3/4 in Sem 3–4, AC-5/6 in Sem 5–6, and AC-7/8 in Sem 7–8). In Sem 2, you must pick a <strong>different AC subject</strong> than Sem 1 AC-1, distinct from your Major &amp; MDC, and taught at your college.
+                  📌 <strong style="color: var(--text-accent-green);">2025 AC Selection Rule:</strong> Sem 1 (<strong>AC-1</strong>) and Sem 2 (<strong>AC-2</strong>) share the <strong>exact same syllabus PDF</strong> (same paired rule for AC-3/4 in Sem 3–4, AC-5/6 in Sem 5–6, and AC-7/8 in Sem 7–8). In Sem 2, you must pick a <strong>different AC subject</strong> than Sem 1 AC-1, distinct from your Major &amp; MDC, and taught at your college.
+                </div>
+              )}
+              {isMinorDept && sylBatch === '2026+' && (
+                <div style="margin-top: 0.7rem; font-size: 0.75rem; color: var(--text-secondary); background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.26); border-radius: var(--radius-xs); padding: 0.55rem 0.75rem; line-height: 1.5;">
+                  📌 <strong style="color: var(--text-accent-green);">2026+ Associated Core (AC):</strong> Official separate syllabus PDFs for Semester 1 (<strong>AC-1</strong>) and Semester 2 (<strong>AC-2</strong>) are provided below. Confirm your college's AC subject combination rules before selecting.
                 </div>
               )}
 
@@ -338,7 +377,7 @@ const faqSchema = JSON.stringify({
               {modules.length > 0 && (
                 <details style="margin-top: 0.85rem; border: 1px solid var(--border-color); border-radius: var(--radius-xs); padding: 0.55rem 0.75rem; background: var(--surface-subtle);">
                   <summary style="font-size: 0.77rem; font-weight: 700; color: var(--text-primary); cursor: pointer;">
-                    📋 View Semester-Wise Paper Structure ({sylBatch === '2025+' ? '2025+ NEP Pattern' : '2022–24 NEP Pattern'})
+                    📋 View Semester-Wise Paper Structure ({sylBatch === '2026+' ? '2026+ NEP Pattern' : sylBatch === '2025+' ? '2025 NEP Pattern' : '2022–24 NEP Pattern'})
                   </summary>
                   <ul style="margin: 0.5rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.76rem; color: var(--text-secondary); line-height: 1.5;">
                     {modules.map(m => (
@@ -349,15 +388,24 @@ const faqSchema = JSON.stringify({
               )}
 
               {/* Contextual Batch Helper Strip */}
-              {sylBatch === '2025+' ? (
+              {sylBatch === '2026+' ? (
+                <div style="margin-top: 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.22); border-radius: var(--radius-xs); padding: 0.55rem 0.75rem; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45;">
+                  <span>
+                    ✅ Official <strong>2026+ Batch (2026 Onwards)</strong> NEP FYUGP syllabus PDFs.
+                  </span>
+                  <a href={updateShareWa} target="_blank" rel="noopener noreferrer" style="font-weight: 700; color: var(--text-accent-green); text-decoration: none; white-space: nowrap;">
+                    Have more 2026+ Sem PDFs? Share →
+                  </a>
+                </div>
+              ) : sylBatch === '2025+' ? (
                 <div style="margin-top: 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; flex-wrap: wrap; background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.22); border-radius: var(--radius-xs); padding: 0.55rem 0.75rem; font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45;">
                   <span>
                     {hasBothBatches
-                      ? '✅ Viewing 2025 & 2026+ Revised NEP syllabus PDFs.'
-                      : '✅ Official 2025+ Associated Core (AC) syllabus. Looking for 2022–24 Minor PDF?'}
+                      ? '✅ Viewing 2025 Revised NEP syllabus PDFs. (2026 batch students: confirm with your department if revised.)'
+                      : '✅ Official 2025 Associated Core (AC) syllabus. Looking for another batch PDF?'}
                   </span>
                   <a href={updateShareWa} target="_blank" rel="noopener noreferrer" style="font-weight: 700; color: var(--text-accent-green); text-decoration: none; white-space: nowrap;">
-                    {hasBothBatches ? 'Have more 2025+ Sem PDFs? Share →' : 'Share / Request PDF →'}
+                    {hasBothBatches ? 'Have Sem 3–8 / 2026 PDFs? Share →' : 'Share / Request PDF →'}
                   </a>
                 </div>
               ) : !hasBothBatches ? (
@@ -448,7 +496,7 @@ const faqSchema = JSON.stringify({
           {siblingSlug && (
             <div style="border-top: 1px solid var(--border-color); padding-top: 0.6rem;">
               <a href={`${baseUrl}/syllabus/${siblingSlug}/`} style="font-size: 0.76rem; font-weight: 700; color: var(--text-accent-indigo); text-decoration: none;">
-                📘 Looking for {siblingDeptName} Syllabus? Open {siblingDeptName} →
+                📘 Looking for {siblingDisplayLabel} Syllabus? Open {siblingDisplayLabel} →
               </a>
             </div>
           )}
@@ -835,8 +883,8 @@ const faqSchema = JSON.stringify({
         (container as HTMLElement).style.display = cBatch === batch ? 'block' : 'none';
       });
       // Maths Sem 3 MJ-04/MJ-05 deep guide applies strictly to 2022-24 batch (2025+ Sem 3 is MJ-3 & MJ-4)
-      if (deepSec) deepSec.style.display = batch === '2025+' ? 'none' : 'flex';
-      if (jumpBar) jumpBar.style.display = batch === '2025+' ? 'none' : 'flex';
+      if (deepSec) deepSec.style.display = batch === '2022-24' ? 'flex' : 'none';
+      if (jumpBar) jumpBar.style.display = batch === '2022-24' ? 'flex' : 'none';
     }
 
     batchBtns.forEach(btn => {
@@ -846,8 +894,13 @@ const faqSchema = JSON.stringify({
       });
     });
 
-    if (batchBtns.length > 0 && new URLSearchParams(window.location.search).get('batch')?.startsWith('2025')) {
-      activateDeptBatch('2025+');
+    if (batchBtns.length > 0) {
+      const qBatch = new URLSearchParams(window.location.search).get('batch') || '';
+      if (qBatch.startsWith('2026') && document.querySelector('.dept-batch-btn[data-batch="2026+"]')) {
+        activateDeptBatch('2026+');
+      } else if (qBatch.startsWith('2025') && document.querySelector('.dept-batch-btn[data-batch="2025+"]')) {
+        activateDeptBatch('2025+');
+      }
     }
 
     // 2. Sem 3 Paper Tabs (MJ-04 vs MJ-05)

@@ -22,6 +22,7 @@ const shortCatLabel: Record<string, string> = {
 const sortedMdcData = [...mdcData].sort((a, b) => a.name.localeCompare(b.name));
 const mdc2022Data = sortedMdcData.filter((i: any) => (i.batch || '2022-24') === '2022-24');
 const mdc2025Data = sortedMdcData.filter((i: any) => i.batch === '2025+');
+const mdc2026Data = sortedMdcData.filter((i: any) => i.batch === '2026+');
 const vac2022Count = vacData.filter((i: any) => (i.batch || '2022-24') === '2022-24').length;
 const vac2025Count = vacData.filter((i: any) => i.batch === '2025+').length;
 const sec2022Count = secData.filter((i: any) => (i.batch || '2022-24') === '2022-24').length;
@@ -33,6 +34,7 @@ const getSlug = (dept: string) => dept.toLowerCase().replace(/\s+/g, '-');
 // Filter syllabus to only keep ones with actual PDF files
 const activeDepartments = [
   'Mathematics', 'Physics', 'Mathematics Minor', 'Physics Minor', 'Chemistry Minor',
+  'Life Science', 'Life Science Minor',
   'Botany', 'English', 'Geography', 'Geography Minor',
   'Chemistry', 'Commerce', 'History', 'History Minor', 'Political Science',
   'Zoology', 'Economics', 'Psychology',
@@ -45,7 +47,7 @@ const filteredSyllabusData = syllabusData.filter(item => activeDepartments.inclu
 
 // Major subject category mapping
 const majorCategoryMap: Record<string, string> = {
-  'Mathematics': 'Science', 'Physics': 'Science', 'Chemistry': 'Science',
+  'Mathematics': 'Science', 'Physics': 'Science', 'Chemistry': 'Science', 'Life Science': 'Science',
   'Botany': 'Science', 'Zoology': 'Science', 'Geology': 'Science',
   'Statistics': 'Science', 'Environmental Science': 'Science', 'Home Science': 'Science',
   'Economics': 'Arts & Humanities', 'Psychology': 'Arts & Humanities',
@@ -72,6 +74,7 @@ const majorSubjects = majorSubjectDepts.map(dept => {
   const urls: string[] = first.downloadUrls ?? (first.downloadUrl ? [first.downloadUrl] : []);
   const has2022 = items.some(i => ((i as any).batch || '2022-24') === '2022-24');
   const has2025 = items.some(i => (i as any).batch === '2025+');
+  const has2026 = items.some(i => (i as any).batch === '2026+');
   return {
     dept,
     label: dept,
@@ -80,10 +83,12 @@ const majorSubjects = majorSubjectDepts.map(dept => {
     hasDownload: urls.length > 0,
     has2022,
     has2025,
+    has2026,
   };
 });
 const major2022Count = majorSubjects.filter(s => s.has2022).length;
 const major2025Count = majorSubjects.filter(s => s.has2025).length;
+const major2026Count = majorSubjects.filter(s => s.has2026).length;
 
 const minorDepartmentNames = [...new Set(
   filteredSyllabusData
@@ -95,6 +100,7 @@ const minorSubjects = minorDepartmentNames.map(dept => {
   const items = filteredSyllabusData.filter(i => i.department === dept);
   const has2022 = items.some(i => ((i as any).batch || '2022-24') === '2022-24');
   const has2025 = items.some(i => (i as any).batch === '2025+');
+  const has2026 = items.some(i => (i as any).batch === '2026+');
   const baseName = dept.replace(/\s+Minor$/i, '').trim();
   return {
     dept,
@@ -102,10 +108,12 @@ const minorSubjects = minorDepartmentNames.map(dept => {
     slug: getSlug(dept),
     has2022,
     has2025,
+    has2026,
   };
 });
 const minor2022Count = minorSubjects.filter(s => s.has2022).length;
 const minor2025Count = minorSubjects.filter(s => s.has2025).length;
+const minor2026Count = minorSubjects.filter(s => s.has2026).length;
 
 // Verified marking schemes from paper_marking_schemes.json
 const pracFull = markingSchemes.schemes['100_PRACTICAL'].fullMarks;
@@ -129,7 +137,7 @@ const faqItems = [
   },
   {
     q: 'Is the syllabus the same for 2022, 2023, 2024, 2025, and 2026 batches?',
-    a: '2022, 2023, and 2024 admission batches share the same NEP 2020 FYUGP syllabus. From the 2025 batch onwards, Kolhan University revised the curriculum: Major follows MJ-1 to MJ-20 across Sem 1–8, Minor was renamed Associated Core (AC — with paired AC-1/2 and AC-3/4 syllabi), SEC & VAC papers were updated, and IKS-1/IKS-2 were introduced. Use the Batch Switcher (2022–24 vs 2025+) inside Major, Minor/AC, MDC, VAC, and SEC above to pick your exact batch PDFs.'
+    a: '2022, 2023, and 2024 admission batches share the same NEP 2020 FYUGP syllabus. In 2025, Kolhan University revised the curriculum (Major MJ-1 to MJ-20 across Sem 1–8, Minor renamed Associated Core / AC, updated SEC & VAC, and IKS-1/IKS-2), and from the 2026 batch onwards newly introduced/updated subjects like Life Science (Major, AC & MDC) have dedicated 2026+ PDFs. Use the Batch Switcher (2022–24, 2025, and 2026+) above to pick your exact admission batch.'
   },
   {
     q: 'What is the difference between Major (MJ), Minor/AC, MDC, AEC, VAC, SEC, and IKS?',
@@ -192,7 +200,8 @@ const faqSchema = JSON.stringify({
             <span class="syl-batch-label">🎓 Batch:</span>
             <div class="syl-batch-seg">
               <button type="button" class="syl-batch-btn major-batch-btn active" data-batch="2022-24">2022–24 ({major2022Count})</button>
-              <button type="button" class="syl-batch-btn major-batch-btn" data-batch="2025+">2025+ ({major2025Count}) <span class="syl-new-tag">NEW</span></button>
+              <button type="button" class="syl-batch-btn major-batch-btn" data-batch="2025+">2025 ({major2025Count})</button>
+              <button type="button" class="syl-batch-btn major-batch-btn" data-batch="2026+">2026+ ({major2026Count}) <span class="syl-new-tag">NEW</span></button>
             </div>
           </div>
 
@@ -222,6 +231,7 @@ const faqSchema = JSON.stringify({
                 data-category={subj.category}
                 data-has-2022={subj.has2022 ? '1' : '0'}
                 data-has-2025={subj.has2025 ? '1' : '0'}
+                data-has-2026={subj.has2026 ? '1' : '0'}
                 style={`display: ${subj.has2022 ? 'flex' : 'none'};`}
               >
                 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
@@ -232,7 +242,10 @@ const faqSchema = JSON.stringify({
                     <span class="major-math-subtag" style="font-size: 0.58rem; font-weight: 700; color: var(--text-accent-green);">✨ Sem 3 Guide &amp; Notes</span>
                   )}
                   {subj.has2025 && (
-                    <span class="major-2025-subtag" style="display: none; font-size: 0.58rem; font-weight: 700; color: var(--text-accent-green);">2025+ Revised PDF</span>
+                    <span class="major-2025-subtag" style="display: none; font-size: 0.58rem; font-weight: 700; color: var(--text-accent-green);">2025 Revised PDF</span>
+                  )}
+                  {subj.has2026 && (
+                    <span class="major-2026-subtag" style="display: none; font-size: 0.58rem; font-weight: 700; color: var(--text-accent-green);">2026+ New Syllabus</span>
                   )}
                 </div>
                 <span class="major-syl-icon" style={`color: ${subj.hasDownload ? 'var(--text-accent-indigo)' : 'var(--text-tertiary)'}; font-size: 0.9rem; margin-left: 0.35rem; flex-shrink: 0;`}>
@@ -244,12 +257,24 @@ const faqSchema = JSON.stringify({
 
           <div id="major-2025-note" style="display: none; flex-direction: column; gap: 0.35rem; background: rgba(99,102,241,0.06); border: 1px solid rgba(99,102,241,0.22); border-radius: var(--radius-xs); padding: 0.55rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary); line-height: 1.45;">
             <div>
-              📌 <strong style="color: var(--text-accent-indigo);">2025+ Major Pattern:</strong> Sem 1 (<strong>MJ-1</strong>) &bull; Sem 2 (<strong>MJ-2</strong>) &bull; Sem 3 (<strong>MJ-3, 4</strong>) &bull; Sem 4 (<strong>MJ-5–7</strong>) &bull; Sem 5 (<strong>MJ-8–11</strong>) &bull; Sem 6 (<strong>MJ-12–15</strong>) &bull; Sem 7 (<strong>MJ-16–18</strong>) &bull; Sem 8 (<strong>MJ-19, 20</strong>).
+              📌 <strong style="color: var(--text-accent-indigo);">2025 Major Pattern:</strong> Sem 1 (<strong>MJ-1</strong>) &bull; Sem 2 (<strong>MJ-2</strong>) &bull; Sem 3 (<strong>MJ-3, 4</strong>) &bull; Sem 4 (<strong>MJ-5–7</strong>) &bull; Sem 5 (<strong>MJ-8–11</strong>) &bull; Sem 6 (<strong>MJ-12–15</strong>) &bull; Sem 7 (<strong>MJ-16–18</strong>) &bull; Sem 8 (<strong>MJ-19, 20</strong>).
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
-              <span>More 2025+ Major PDFs coming soon.</span>
+              <span>More 2025 Major PDFs coming soon.</span>
               <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-indigo); font-weight:700; font-size:0.71rem; cursor:pointer;">
-                Share 2025+ Major PDF →
+                Share 2025 Major PDF →
+              </button>
+            </div>
+          </div>
+
+          <div id="major-2026-note" style="display: none; flex-direction: column; gap: 0.35rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-xs); padding: 0.55rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary); line-height: 1.45;">
+            <div>
+              📌 <strong style="color: var(--text-accent-green);">2026+ Batch (2026 Onwards):</strong> Showing confirmed 2026+ Major syllabus PDFs (<strong>Life Science</strong> Sem 1 MJ-1 &amp; Sem 2 MJ-2). More 2026+ department PDFs will be added as confirmed.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+              <span>Have an official 2026 batch Major PDF?</span>
+              <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-green); font-weight:700; font-size:0.71rem; cursor:pointer;">
+                Share 2026+ Major PDF →
               </button>
             </div>
           </div>
@@ -277,8 +302,9 @@ const faqSchema = JSON.stringify({
           <div class="syl-batch-bar">
             <span class="syl-batch-label">🎓 Batch:</span>
             <div class="syl-batch-seg">
-              <button type="button" class="syl-batch-btn minor-batch-btn active" data-batch="2022-24">2022–24 Minor ({minor2022Count})</button>
-              <button type="button" class="syl-batch-btn minor-batch-btn" data-batch="2025+">2025+ AC ({minor2025Count}) <span class="syl-new-tag">NEW</span></button>
+              <button type="button" class="syl-batch-btn minor-batch-btn active" data-batch="2022-24">2022–24 ({minor2022Count})</button>
+              <button type="button" class="syl-batch-btn minor-batch-btn" data-batch="2025+">2025 AC ({minor2025Count})</button>
+              <button type="button" class="syl-batch-btn minor-batch-btn" data-batch="2026+">2026+ AC ({minor2026Count}) <span class="syl-new-tag">NEW</span></button>
             </div>
           </div>
 
@@ -290,6 +316,7 @@ const faqSchema = JSON.stringify({
                 class="card card-interactive minor-syl-item syl-compact-card"
                 data-has-2022={subj.has2022 ? '1' : '0'}
                 data-has-2025={subj.has2025 ? '1' : '0'}
+                data-has-2026={subj.has2026 ? '1' : '0'}
                 data-minor-title={subj.dept}
                 data-ac-title={subj.acLabel}
                 style={`display: ${subj.has2022 ? 'flex' : 'none'};`}
@@ -306,17 +333,29 @@ const faqSchema = JSON.stringify({
           </div>
 
           <div id="minor-2022-note" style="font-size: 0.7rem; color: var(--text-tertiary);">
-            2025+ batch student? Switch to <strong>2025+ AC</strong> above for Associated Core (AC-1/2 &amp; AC-3/4) PDFs.
+            2025 or 2026+ batch student? Switch to <strong>2025 AC</strong> or <strong>2026+ AC</strong> above for Associated Core PDFs.
           </div>
 
           <div id="minor-2025-note" style="display: none; flex-direction: column; gap: 0.35rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.24); border-radius: var(--radius-xs); padding: 0.55rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary); line-height: 1.45;">
             <div>
-              📌 <strong style="color: var(--text-accent-green);">2025+ AC Rule:</strong> Sem 1 (<strong>AC-1</strong>) &amp; Sem 2 (<strong>AC-2</strong>) share the <strong>same syllabus PDF</strong> (same paired rule for AC-3/4 in Sem 3–4), and you must pick a <strong>different AC subject</strong> in Sem 2 (distinct from Sem 1 AC-1, Major &amp; MDC).
+              📌 <strong style="color: var(--text-accent-green);">2025 AC Rule:</strong> Sem 1 (<strong>AC-1</strong>) &amp; Sem 2 (<strong>AC-2</strong>) share the <strong>same syllabus PDF</strong> (same paired rule for AC-3/4 in Sem 3–4), and you must pick a <strong>different AC subject</strong> in Sem 2 (distinct from Sem 1 AC-1, Major &amp; MDC).
             </div>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
-              <span>More 2025+ AC subjects coming soon.</span>
+              <span>More 2025 AC subjects coming soon.</span>
               <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-green); font-weight:700; font-size:0.71rem; cursor:pointer;">
-                Share 2025+ AC PDF →
+                Share 2025 AC PDF →
+              </button>
+            </div>
+          </div>
+
+          <div id="minor-2026-note" style="display: none; flex-direction: column; gap: 0.35rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.24); border-radius: var(--radius-xs); padding: 0.55rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary); line-height: 1.45;">
+            <div>
+              📌 <strong style="color: var(--text-accent-green);">2026+ Associated Core (AC):</strong> Official 2026+ AC syllabus PDFs (<strong>Life Science</strong> Sem 1 AC-1 &amp; Sem 2 AC-2) are live above. Confirm your college's AC subject combination rules before selecting.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;">
+              <span>Have more 2026+ AC PDFs?</span>
+              <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-green); font-weight:700; font-size:0.71rem; cursor:pointer;">
+                Share 2026+ AC PDF →
               </button>
             </div>
           </div>
@@ -346,7 +385,8 @@ const faqSchema = JSON.stringify({
             <span class="syl-batch-label">🎓 Batch:</span>
             <div class="syl-batch-seg">
               <button type="button" class="syl-batch-btn mdc-batch-btn active" data-batch="2022-24">2022–24 ({mdc2022Data.length})</button>
-              <button type="button" class="syl-batch-btn mdc-batch-btn" data-batch="2025+">2025+ ({mdc2025Data.length}) <span class="syl-new-tag">NEW</span></button>
+              <button type="button" class="syl-batch-btn mdc-batch-btn" data-batch="2025+">2025 ({mdc2025Data.length})</button>
+              <button type="button" class="syl-batch-btn mdc-batch-btn" data-batch="2026+">2026+ ({mdc2026Data.length}) <span class="syl-new-tag">NEW</span></button>
             </div>
           </div>
 
@@ -393,9 +433,16 @@ const faqSchema = JSON.stringify({
           </div>
 
           <div id="mdc-acc-2025-note" style="display: none; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.24); border-radius: var(--radius-xs); padding: 0.5rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary);">
-            <span>📌 Confirmed 2025+ MDC PDFs (Maths &amp; Physics). More coming soon!</span>
+            <span>📌 Confirmed 2025 MDC PDFs (Maths &amp; Physics). More coming soon!</span>
             <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-amber); font-weight:700; font-size:0.71rem; cursor:pointer;">
-              Share 2025+ MDC PDF →
+              Share 2025 MDC PDF →
+            </button>
+          </div>
+
+          <div id="mdc-acc-2026-note" style="display: none; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.24); border-radius: var(--radius-xs); padding: 0.5rem 0.7rem; font-size: 0.71rem; color: var(--text-secondary);">
+            <span>📌 Confirmed 2026+ MDC PDFs (Life Science). More coming soon!</span>
+            <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-green); font-weight:700; font-size:0.71rem; cursor:pointer;">
+              Share 2026+ MDC PDF →
             </button>
           </div>
 
@@ -806,13 +853,13 @@ const faqSchema = JSON.stringify({
         <div style="display: flex; align-items: center; gap: 0.4rem; min-width: 0;">
           <span style="font-size: 0.75rem; flex-shrink: 0;">📚</span>
           <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">Syllabus Contributors</span>
-          <span style="font-size: 0.6rem; font-weight: 700; background: rgba(37,211,102,0.12); color: var(--text-accent-green); border: 1px solid rgba(37,211,102,0.25); border-radius: 20px; padding: 1px 5px;">4</span>
+          <span style="font-size: 0.6rem; font-weight: 700; background: rgba(37,211,102,0.12); color: var(--text-accent-green); border: 1px solid rgba(37,211,102,0.25); border-radius: 20px; padding: 1px 5px;">5</span>
         </div>
         <ChevronRight id="syl-contrib-chevron" size="14" style="color: var(--text-secondary); transition: transform 0.25s; flex-shrink: 0;" />
       </button>
       <div id="syl-contrib-content" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; border-top: 1px solid rgba(37,211,102,0.12);">
         <div style="padding: 0.5rem 0.85rem; display: flex; flex-direction: column; gap: 0.3rem; background: var(--surface-subtle);">
-          {[{i:'K',bg:'#ec4899,#db2777',n:'Kirti Arya',f:'Botany Major Syllabus'},{i:'D',bg:'#6366f1,#8b5cf6',n:'Deepika',f:'AEC Hindi Syllabus'},{i:'N',bg:'#34d399,#059669',n:'Neha Kumari',f:'Geography Syllabus'},{i:'R',bg:'#0ea5e9,#0284c7',n:'Ravi Kumar',f:'English Syllabus'}].map(c => (
+          {[{i:'S',bg:'#10b981,#047857',n:'Somai Manjhi',f:'Life Science Major, AC & MDC (2026+)'},{i:'K',bg:'#ec4899,#db2777',n:'Kirti Arya',f:'Botany Major Syllabus'},{i:'D',bg:'#6366f1,#8b5cf6',n:'Deepika',f:'AEC Hindi Syllabus'},{i:'N',bg:'#34d399,#059669',n:'Neha Kumari',f:'Geography Syllabus'},{i:'R',bg:'#0ea5e9,#0284c7',n:'Ravi Kumar',f:'English Syllabus'}].map(c => (
             <div style="display: flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0; min-width: 0;">
               <div style={`width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, ${c.bg.split(',')[0]}, ${c.bg.split(',')[1]}); display: flex; align-items: center; justify-content: center; font-size: 0.55rem; font-weight: 800; color: white; flex-shrink: 0;`}>{c.i}</div>
               <span style="font-size: 0.74rem; font-weight: 700; color: var(--text-primary); flex-shrink: 0;">{c.n}</span>
@@ -1018,6 +1065,8 @@ const faqSchema = JSON.stringify({
     }
     .syl-batch-seg {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--surface-subtle);
       border: 1px solid var(--border-color);
       border-radius: 20px;
@@ -1250,14 +1299,18 @@ const faqSchema = JSON.stringify({
     let majorSearchTerm = '';
     const majorTabs = document.querySelectorAll('.major-syl-tab');
     const majorNote25 = document.getElementById('major-2025-note');
+    const majorNote26 = document.getElementById('major-2026-note');
+
+    const itemInMajorBatch = (item: HTMLElement, batch: string) => {
+      if (batch === '2026+') return item.getAttribute('data-has-2026') === '1';
+      if (batch === '2025+') return item.getAttribute('data-has-2025') === '1';
+      return item.getAttribute('data-has-2022') === '1';
+    };
 
     const updateMajorTabCounts = () => {
       const counts: Record<string, number> = { all: 0 };
       document.querySelectorAll<HTMLElement>('.major-syl-item').forEach(item => {
-        const inBatch = majorActiveBatch === '2025+'
-          ? item.getAttribute('data-has-2025') === '1'
-          : item.getAttribute('data-has-2022') === '1';
-        if (inBatch) {
+        if (itemInMajorBatch(item, majorActiveBatch)) {
           counts.all++;
           const c = item.getAttribute('data-category') || '';
           counts[c] = (counts[c] || 0) + 1;
@@ -1279,23 +1332,28 @@ const faqSchema = JSON.stringify({
       items.forEach(item => {
         const name = item.getAttribute('data-name') || '';
         const cat  = item.getAttribute('data-category') || '';
-        const inBatch = majorActiveBatch === '2025+'
-          ? item.getAttribute('data-has-2025') === '1'
-          : item.getAttribute('data-has-2022') === '1';
+        const inBatch = itemInMajorBatch(item, majorActiveBatch);
         const catOk  = majorActiveCat === 'all' || cat === majorActiveCat;
         const termOk = !majorSearchTerm || name.includes(majorSearchTerm);
         const baseHref = item.getAttribute('data-base-href') || item.href;
-        item.href = majorActiveBatch === '2025+' ? `${baseHref}?batch=2025` : baseHref;
+        item.href = majorActiveBatch === '2026+'
+          ? `${baseHref}?batch=2026`
+          : majorActiveBatch === '2025+'
+            ? `${baseHref}?batch=2025`
+            : baseHref;
         const mathTag = item.querySelector<HTMLElement>('.major-math-subtag');
         const tag25 = item.querySelector<HTMLElement>('.major-2025-subtag');
-        if (mathTag) mathTag.style.display = majorActiveBatch === '2025+' ? 'none' : 'inline';
+        const tag26 = item.querySelector<HTMLElement>('.major-2026-subtag');
+        if (mathTag) mathTag.style.display = majorActiveBatch === '2022-24' ? 'inline' : 'none';
         if (tag25) tag25.style.display = majorActiveBatch === '2025+' ? 'inline' : 'none';
+        if (tag26) tag26.style.display = majorActiveBatch === '2026+' ? 'inline' : 'none';
 
         if (inBatch && catOk && termOk) { item.style.display = 'flex'; visible++; }
         else item.style.display = 'none';
       });
       if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
       if (majorNote25) majorNote25.style.display = majorActiveBatch === '2025+' ? 'flex' : 'none';
+      if (majorNote26) majorNote26.style.display = majorActiveBatch === '2026+' ? 'flex' : 'none';
     };
 
     document.querySelectorAll('.major-batch-btn').forEach(btn => {
@@ -1331,21 +1389,29 @@ const faqSchema = JSON.stringify({
         document.querySelectorAll('.minor-batch-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const batch = btn.getAttribute('data-batch') || '2022-24';
+        const is26 = batch === '2026+';
         const is25 = batch === '2025+';
+        const isAc = is25 || is26;
         document.querySelectorAll<HTMLAnchorElement>('.minor-syl-item').forEach(item => {
-          const show = is25 ? item.getAttribute('data-has-2025') === '1' : item.getAttribute('data-has-2022') === '1';
+          const show = is26
+            ? item.getAttribute('data-has-2026') === '1'
+            : is25
+              ? item.getAttribute('data-has-2025') === '1'
+              : item.getAttribute('data-has-2022') === '1';
           item.style.display = show ? 'flex' : 'none';
           const baseHref = item.getAttribute('data-base-href') || item.href;
-          item.href = is25 ? `${baseHref}?batch=2025` : baseHref;
+          item.href = is26 ? `${baseHref}?batch=2026` : is25 ? `${baseHref}?batch=2025` : baseHref;
           const titleEl = item.querySelector('.minor-card-title');
           const subEl = item.querySelector('.minor-card-sub');
-          if (titleEl) titleEl.textContent = is25 ? (item.getAttribute('data-ac-title') || '') : (item.getAttribute('data-minor-title') || '');
-          if (subEl) subEl.textContent = is25 ? 'AC-1/2 Syllabus (2025+)' : 'Minor (Sem 1–8)';
+          if (titleEl) titleEl.textContent = isAc ? (item.getAttribute('data-ac-title') || '') : (item.getAttribute('data-minor-title') || '');
+          if (subEl) subEl.textContent = is26 ? 'AC-1 & AC-2 (2026+)' : is25 ? 'AC-1/2 Syllabus (2025)' : 'Minor (Sem 1–8)';
         });
         const n22 = document.getElementById('minor-2022-note');
         const n25 = document.getElementById('minor-2025-note');
-        if (n22) n22.style.display = is25 ? 'none' : 'block';
+        const n26 = document.getElementById('minor-2026-note');
+        if (n22) n22.style.display = isAc ? 'none' : 'block';
         if (n25) n25.style.display = is25 ? 'flex' : 'none';
+        if (n26) n26.style.display = is26 ? 'flex' : 'none';
         unlockOpenAccordion(btn);
       });
     });
@@ -1356,6 +1422,7 @@ const faqSchema = JSON.stringify({
     const mdcItems = document.querySelectorAll('.mdc-item') as NodeListOf<HTMLAnchorElement>;
     const emptyState = document.getElementById('mdc-empty');
     const mdcNote25 = document.getElementById('mdc-acc-2025-note');
+    const mdcNote26 = document.getElementById('mdc-acc-2026-note');
     const mdcHubLink = document.getElementById('mdc-hub-link') as HTMLAnchorElement | null;
     let activeMdcBatch = '2022-24';
     let activeCategory = 'all';
@@ -1393,9 +1460,14 @@ const faqSchema = JSON.stringify({
       });
       if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
       if (mdcNote25) mdcNote25.style.display = activeMdcBatch === '2025+' ? 'flex' : 'none';
+      if (mdcNote26) mdcNote26.style.display = activeMdcBatch === '2026+' ? 'flex' : 'none';
       if (mdcHubLink) {
         const base = mdcHubLink.getAttribute('data-base-href') || mdcHubLink.href;
-        mdcHubLink.href = activeMdcBatch === '2025+' ? `${base}?batch=2025` : base;
+        mdcHubLink.href = activeMdcBatch === '2026+'
+          ? `${base}?batch=2026`
+          : activeMdcBatch === '2025+'
+            ? `${base}?batch=2025`
+            : base;
       }
     };
     document.querySelectorAll('.mdc-batch-btn').forEach(btn => {
@@ -1547,6 +1619,18 @@ const faqSchema = JSON.stringify({
         unlockOpenAccordion(clickedBtn);
       });
     });
+
+    // Auto-select batch from ?batch=2026 or ?batch=2025 query parameter
+    const qHubBatch = new URLSearchParams(window.location.search).get('batch') || '';
+    if (qHubBatch.startsWith('2026')) {
+      document.querySelector<HTMLElement>('.major-batch-btn[data-batch="2026+"]')?.click();
+      document.querySelector<HTMLElement>('.minor-batch-btn[data-batch="2026+"]')?.click();
+      document.querySelector<HTMLElement>('.mdc-batch-btn[data-batch="2026+"]')?.click();
+    } else if (qHubBatch.startsWith('2025')) {
+      document.querySelector<HTMLElement>('.major-batch-btn[data-batch="2025+"]')?.click();
+      document.querySelector<HTMLElement>('.minor-batch-btn[data-batch="2025+"]')?.click();
+      document.querySelector<HTMLElement>('.mdc-batch-btn[data-batch="2025+"]')?.click();
+    }
 
     // Auto-open accordion based on URL hash
     setTimeout(() => {

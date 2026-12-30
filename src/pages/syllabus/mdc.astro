@@ -18,6 +18,7 @@ const shortCatLabel: Record<string, string> = {
 const sortedMdc = [...mdcData].sort((a, b) => a.name.localeCompare(b.name));
 const mdc2022 = sortedMdc.filter((i: any) => (i.batch || '2022-24') === '2022-24');
 const mdc2025 = sortedMdc.filter((i: any) => i.batch === '2025+');
+const mdc2026 = sortedMdc.filter((i: any) => i.batch === '2026+');
 const mdcScheme = markingSchemes.schemes['75_THEORY_ONLY'];
 
 // Group available MDC PYQs by subject
@@ -97,7 +98,8 @@ const faqSchema = JSON.stringify({
       <span class="mdc-batch-label">🎓 Batch:</span>
       <div class="mdc-batch-seg">
         <button type="button" class="mdc-batch-btn active" data-batch="2022-24">2022–24 ({mdc2022.length})</button>
-        <button type="button" class="mdc-batch-btn" data-batch="2025+">2025+ ({mdc2025.length}) <span class="mdc-new-tag">NEW</span></button>
+        <button type="button" class="mdc-batch-btn" data-batch="2025+">2025 ({mdc2025.length})</button>
+        <button type="button" class="mdc-batch-btn" data-batch="2026+">2026+ ({mdc2026.length}) <span class="mdc-new-tag">NEW</span></button>
       </div>
     </div>
 
@@ -137,7 +139,7 @@ const faqSchema = JSON.stringify({
                 {item.name}
               </span>
               <span style="font-size: 0.66rem; color: var(--text-secondary);">
-                {shortCatLabel[item.category] || item.category}{itemBatch === '2025+' ? ' • 2025+' : ''}
+                {shortCatLabel[item.category] || item.category}{itemBatch === '2026+' ? ' • 2026+ Batch' : itemBatch === '2025+' ? ' • 2025 Batch' : ''}
               </span>
             </div>
             <span style="color: var(--text-accent-amber); font-size: 0.9rem; margin-left: 0.35rem; flex-shrink: 0;">📥</span>
@@ -147,9 +149,16 @@ const faqSchema = JSON.stringify({
     </div>
 
     <div id="mdc-2025-note" style="display: none; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.25); border-radius: var(--radius-xs); padding: 0.5rem 0.7rem; font-size: 0.73rem; color: var(--text-secondary);">
-      <span>📌 Showing confirmed 2025+ MDC PDFs (Mathematics &amp; Physics). More subjects coming soon!</span>
+      <span>📌 Showing confirmed 2025 MDC PDFs (Mathematics &amp; Physics). More subjects coming soon!</span>
       <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-amber); font-weight:700; font-size:0.73rem; cursor:pointer;">
-        Share 2025+ MDC PDF →
+        Share 2025 MDC PDF →
+      </button>
+    </div>
+
+    <div id="mdc-2026-note" style="display: none; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.25); border-radius: var(--radius-xs); padding: 0.5rem 0.7rem; font-size: 0.73rem; color: var(--text-secondary);">
+      <span>📌 Showing confirmed 2026+ MDC PDFs (Life Science). More subjects coming soon!</span>
+      <button type="button" onclick="document.dispatchEvent(new CustomEvent('open-submit-modal'));" style="background:none; border:none; padding:0; color: var(--text-accent-green); font-weight:700; font-size:0.73rem; cursor:pointer;">
+        Share 2026+ MDC PDF →
       </button>
     </div>
 
@@ -260,6 +269,8 @@ const faqSchema = JSON.stringify({
     }
     .mdc-batch-seg {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--surface-subtle);
       border: 1px solid var(--border-color);
       border-radius: 20px;
@@ -358,6 +369,7 @@ const faqSchema = JSON.stringify({
     const items = document.querySelectorAll('.mdc-p-item') as NodeListOf<HTMLElement>;
     const empty = document.getElementById('mdc-page-empty');
     const note25 = document.getElementById('mdc-2025-note');
+    const note26 = document.getElementById('mdc-2026-note');
 
     let activeBatch = '2022-24';
     let activeCat = 'all';
@@ -393,6 +405,7 @@ const faqSchema = JSON.stringify({
       });
       if (empty) empty.style.display = count === 0 ? 'block' : 'none';
       if (note25) note25.style.display = activeBatch === '2025+' ? 'flex' : 'none';
+      if (note26) note26.style.display = activeBatch === '2026+' ? 'flex' : 'none';
     };
 
     batchBtns.forEach(btn => btn.addEventListener('click', () => {
@@ -417,7 +430,10 @@ const faqSchema = JSON.stringify({
       applyFilter();
     });
 
-    if (new URLSearchParams(window.location.search).get('batch')?.startsWith('2025')) {
+    const urlBatch = new URLSearchParams(window.location.search).get('batch') || '';
+    if (urlBatch.startsWith('2026')) {
+      document.querySelector<HTMLElement>('.mdc-batch-btn[data-batch="2026+"]')?.click();
+    } else if (urlBatch.startsWith('2025')) {
       document.querySelector<HTMLElement>('.mdc-batch-btn[data-batch="2025+"]')?.click();
     }
   </script>

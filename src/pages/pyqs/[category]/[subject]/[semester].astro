@@ -252,10 +252,11 @@ if (category === 'major') {
     mdcMatches = mdcData.filter(m => m.name.toLowerCase().includes(subject));
   }
   mdcMatches.forEach((m: any) => {
+    const is26 = m.batch === '2026+';
     const is25 = m.batch === '2025+';
     matchedSyllabi.push({
-      label: `${m.name} (MDC) Syllabus PDF${is25 ? ' — 2025+ Batch' : ''}`,
-      subtitle: `${is25 ? '2025+ Revised NEP' : '2022–24 Batch'} • Common for Sem 1, 2 & 3 • ${m.category}`,
+      label: `${m.name} (MDC) Syllabus PDF${is26 ? ' — 2026+ Batch' : is25 ? ' — 2025 Batch' : ''}`,
+      subtitle: `${is26 ? '2026+ NEP' : is25 ? '2025 Revised NEP' : '2022–24 Batch'} • Common for Sem 1, 2 & 3 • ${m.category}`,
       href: m.link,
       external: true
     });

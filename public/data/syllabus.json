@@ -914,7 +914,7 @@
         "semester": "Semesters 1–2 (Sem 3–8 Pattern Included)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF Files",
-        "description": "Revised Kolhan University FYUGP Mathematics Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Under the 2025+ NEP structure: Sem 1 has MJ-1, Sem 2 has MJ-2, Sem 3 has MJ-3 & MJ-4, Sem 4 has MJ-5 to MJ-7, Sem 5 has MJ-8 to MJ-11, Sem 6 has MJ-12 to MJ-15, Sem 7 has MJ-16 to MJ-18, and Sem 8 has MJ-19 & MJ-20 (+ Research/AMJ).",
+        "description": "Revised Kolhan University FYUGP Mathematics Major (MJ) syllabus introduced from the 2025 admission batch. Under the 2025 NEP structure: Sem 1 has MJ-1, Sem 2 has MJ-2, Sem 3 has MJ-3 & MJ-4, Sem 4 has MJ-5 to MJ-7, Sem 5 has MJ-8 to MJ-11, Sem 6 has MJ-12 to MJ-15, Sem 7 has MJ-16 to MJ-18, and Sem 8 has MJ-19 & MJ-20 (+ Research/AMJ).",
         "modules": [
             "Sem 1: MJ-1",
             "Sem 2: MJ-2",
@@ -942,7 +942,7 @@
         "semester": "Semesters 1–4 PDFs (Sem 1–8 Structure)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF Files",
-        "description": "Revised Kolhan University FYUGP Physics Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Includes official PDFs for Sem 1 (MJ-1 Mechanics), Sem 2 (MJ-2 Basic Electronics), Sem 3 (MJ-3 & MJ-4), and Sem 4 (MJ-5, MJ-6 & MJ-7), along with the complete 8-semester paper breakdown.",
+        "description": "Revised Kolhan University FYUGP Physics Major (MJ) syllabus introduced from the 2025 admission batch. Includes official PDFs for Sem 1 (MJ-1 Mechanics), Sem 2 (MJ-2 Basic Electronics), Sem 3 (MJ-3 & MJ-4), and Sem 4 (MJ-5, MJ-6 & MJ-7), along with the complete 8-semester paper breakdown.",
         "modules": [
             "Sem 1: MJ-1 (Mechanics)",
             "Sem 2: MJ-2 (Basic Electronics)",
@@ -974,7 +974,7 @@
         "semester": "Semester 1 (Sem 1–8 Pattern Included)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF File",
-        "description": "Revised Kolhan University FYUGP Chemistry Major (MJ) syllabus for 2025 & 2026 admission batches onwards. Semester 1 MJ-1 official PDF is live below; remaining semester PDFs will be added as released.",
+        "description": "Revised Kolhan University FYUGP Chemistry Major (MJ) syllabus introduced from the 2025 admission batch. Semester 1 MJ-1 official PDF is live below; remaining semester PDFs will be added as released.",
         "modules": [
             "Sem 1: MJ-1",
             "Sem 2: MJ-2",
@@ -1000,7 +1000,7 @@
         "semester": "Semesters 1 & 2 (AC-1 / AC-2)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF File",
-        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Chemistry (2025 & 2026 batches onwards). Under the 2025+ AC rules, Sem 1 (AC-1) and Sem 2 (AC-2) use the same Chemistry AC-1/2 syllabus PDF, and you must pick a different AC subject in Sem 2 than the one taken in Sem 1 (also distinct from your Major & MDC).",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Chemistry (2025 admission batch). Under the 2025 AC rules, Sem 1 (AC-1) and Sem 2 (AC-2) use the same Chemistry AC-1/2 syllabus PDF, and you must pick a different AC subject in Sem 2 than the one taken in Sem 1 (also distinct from your Major & MDC).",
         "modules": [
             "Sem 1 (AC-1) & Sem 2 (AC-2): Common AC-1/2 Chemistry Syllabus",
             "Sem 3 (AC-3) & Sem 4 (AC-4): Common AC-3/4 Syllabus",
@@ -1024,7 +1024,7 @@
         "semester": "Semesters 1 & 2 (AC-1 / AC-2)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF File",
-        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Mathematics (2025 & 2026 batches onwards). Sem 1 (AC-1) and Sem 2 (AC-2) follow the exact same AC-1/2 syllabus PDF — both download buttons are provided below so you can pick your semester directly.",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Mathematics (2025 admission batch). Sem 1 (AC-1) and Sem 2 (AC-2) follow the exact same AC-1/2 syllabus PDF — both download buttons are provided below so you can pick your semester directly.",
         "modules": [
             "Sem 1 (AC-1) & Sem 2 (AC-2): Common AC-1/2 Mathematics Syllabus",
             "Sem 3 (AC-3) & Sem 4 (AC-4): Common AC-3/4 Syllabus",
@@ -1048,7 +1048,7 @@
         "semester": "Semesters 1–4 (AC-1/2 & AC-3/4)",
         "effectiveFrom": "2025 onwards",
         "fileSize": "PDF Files",
-        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Physics (2025 & 2026 batches onwards). Sem 1 & Sem 2 share the AC-1/2 (Mechanics) syllabus PDF, and Sem 3 & Sem 4 share the AC-3/4 (Electrodynamics) syllabus PDF.",
+        "description": "Official Kolhan University Associated Core (AC, formerly Minor) syllabus for Physics (2025 admission batch). Sem 1 & Sem 2 share the AC-1/2 (Mechanics) syllabus PDF, and Sem 3 & Sem 4 share the AC-3/4 (Electrodynamics) syllabus PDF.",
         "modules": [
             "Sem 1 (AC-1) & Sem 2 (AC-2): Mechanics (3+1 Credits)",
             "Sem 3 (AC-3) & Sem 4 (AC-4): Electrodynamics (3+1 Credits)",
@@ -1066,6 +1066,50 @@
             "Download Sem 2 (AC-2: Mechanics)",
             "Download Sem 3 (AC-3: Electrodynamics)",
             "Download Sem 4 (AC-4: Electrodynamics)"
+        ]
+    },
+    {
+        "id": "syl-lifesci-ug-2026",
+        "batch": "2026+",
+        "title": "B.Sc Life Science Major Syllabus (2026+ Batch NEP FYUGP)",
+        "department": "Life Science",
+        "semester": "Semesters 1 & 2 (MJ-1 & MJ-2)",
+        "effectiveFrom": "2026 onwards",
+        "fileSize": "PDF Files",
+        "description": "Official Kolhan University NEP FYUGP Life Science Major (MJ) syllabus introduced from the 2026 admission batch onwards. Includes official syllabus PDFs for Semester 1 (MJ-1) and Semester 2 (MJ-2).",
+        "modules": [
+            "Sem 1: MJ-1 (Life Science Major Paper 1)",
+            "Sem 2: MJ-2 (Life Science Major Paper 2)"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/18oEpFbZNe1jfckyt-UuhBH8Q_L2zEWlM/view?usp=drive_link",
+            "https://drive.google.com/file/d/1dWudQXLGS3Jaljojle3I5MkRwySDKHAY/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (MJ-1)",
+            "Download Sem 2 (MJ-2)"
+        ]
+    },
+    {
+        "id": "syl-lifesci-minor-2026",
+        "batch": "2026+",
+        "title": "Life Science Associated Core (AC-1 & AC-2) Syllabus — 2026+ Batch",
+        "department": "Life Science Minor",
+        "semester": "Semesters 1 & 2 (AC-1 & AC-2)",
+        "effectiveFrom": "2026 onwards",
+        "fileSize": "PDF Files",
+        "description": "Official Kolhan University NEP FYUGP Life Science Associated Core (AC) syllabus introduced from the 2026 admission batch onwards. Includes separate official syllabus PDFs for Semester 1 (AC-1) and Semester 2 (AC-2).",
+        "modules": [
+            "Sem 1: AC-1 (Life Science Associated Core Paper 1)",
+            "Sem 2: AC-2 (Life Science Associated Core Paper 2)"
+        ],
+        "downloadUrls": [
+            "https://drive.google.com/file/d/1ELjV41QP0WOv7zzNdifj95ShCYhuO8tO/view?usp=drive_link",
+            "https://drive.google.com/file/d/1jEkdkZKLsTSg8avI9VBxg6wrvW8tctQm/view?usp=drive_link"
+        ],
+        "downloadLabels": [
+            "Download Sem 1 (AC-1)",
+            "Download Sem 2 (AC-2)"
         ]
     }
 ]
